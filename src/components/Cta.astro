@@ -2,19 +2,42 @@
 import Eyebrow from './Eyebrow.astro';
 import Arrow from './Arrow.astro';
 import { site } from '../data/site';
-interface Props { title?: string; text?: string; }
-const { title = 'Let’s raise the standard of care, together.', text = 'Join Uganda’s professional counselling community and help shape a healthier future.' } = Astro.props;
+
+interface Props {
+  title?: string;
+  text?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const {
+  title = 'Let’s raise the standard of care, together.',
+  text = 'Join Uganda’s professional counselling community and help shape a healthier future.',
+  primaryLabel = 'Become a member',
+  primaryHref = site.registerUrl,
+  secondaryLabel = 'Talk to us',
+  secondaryHref = '/contact/',
+} = Astro.props;
 ---
-<section class="bg-navy text-white">
-  <div class="wrap section grid items-center gap-10 !py-16 lg:grid-cols-12 lg:!py-20">
-    <div class="space-y-5 lg:col-span-8">
+<section class="ink-section">
+  <div class="pointer-events-none absolute -right-40 -top-64 h-[38rem] w-[38rem] rounded-full border border-ochre-soft/15" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -right-24 -top-44 h-[28rem] w-[28rem] rounded-full border border-ochre-soft/10" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-32 -left-40 h-[26rem] w-[26rem] rounded-full border border-ochre-soft/10" aria-hidden="true"></div>
+  <div class="wrap relative grid gap-10 py-16 lg:grid-cols-12 lg:items-end lg:py-24">
+    <div class="lg:col-span-8">
       <Eyebrow light>A place to belong</Eyebrow>
-      <h2 class="text-4xl !text-white sm:text-5xl">{title}</h2>
+      <h2 class="mt-6 max-w-3xl">{title}</h2>
     </div>
-    <div class="space-y-5 lg:col-span-4 lg:text-right">
-      <p class="text-white/85">{text}</p>
-      <div class="flex flex-wrap gap-3 lg:justify-end">
-        <a href={site.registerUrl} class="btn btn-sky">Start your application <Arrow /></a>
+    <div class="lg:col-span-4">
+      <p class="max-w-sm text-base leading-relaxed text-paper/75">{text}</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href={primaryHref} class="btn btn-ochre">
+          {primaryLabel}
+          <Arrow />
+        </a>
+        <a href={secondaryHref} class="btn btn-outline-light">{secondaryLabel}</a>
       </div>
     </div>
   </div>

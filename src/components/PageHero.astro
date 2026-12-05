@@ -1,14 +1,52 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Eyebrow from './Eyebrow.astro';
-interface Props { eyebrow: string; title: string; intro?: string; }
-const { eyebrow, title, intro } = Astro.props;
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  caption?: string;
+  tone?: 'cream' | 'ink' | 'sand';
+}
+
+const { eyebrow, title, intro, image, imageAlt = '', caption, tone = 'cream' } = Astro.props;
 ---
-<section class="relative overflow-hidden bg-navy text-white">
-  <svg class="absolute -right-32 -top-40 h-[34rem] w-[34rem] text-white/[0.06]" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="currentColor"/></svg>
-  <svg class="absolute -bottom-px left-0 w-full text-surface" viewBox="0 0 1440 60" preserveAspectRatio="none" height="40" aria-hidden="true"><path fill="currentColor" d="M0 60V30C360 -10 900 70 1440 15V60z"/></svg>
-  <div class="wrap relative pb-24 pt-16 lg:pb-32 lg:pt-24">
-    <Eyebrow light>{eyebrow}</Eyebrow>
-    <h1 class="mt-5 max-w-3xl text-4xl !text-white sm:text-5xl lg:text-6xl">{title}</h1>
-    {intro && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">{intro}</p>}
+<section
+  class:list={[
+    'page-hero',
+    tone === 'ink' && 'page-hero--ink',
+    tone === 'sand' && 'page-hero--ochre',
+  ]}
+>
+  <div class="page-hero__arcs" aria-hidden="true"></div>
+  <div class="wrap relative">
+    <div class:list={['grid gap-10', image ? 'lg:grid-cols-12 lg:items-end' : '']}>
+      <div class:list={[image ? 'lg:col-span-7' : 'max-w-4xl']}>
+        <Eyebrow light={tone === 'ink'}>{eyebrow}</Eyebrow>
+        <h1 class="mt-6 max-w-4xl">{title}</h1>
+        {intro && (
+          <p class:list={['lede mt-6 max-w-2xl', tone === 'ink' && 'lede--light']}>{intro}</p>
+        )}
+      </div>
+      {image && (
+        <div class="lg:col-span-5">
+          <div class="frame aspect-[4/3] shadow-[0_30px_60px_-45px_rgba(11,34,57,0.55)]">
+            <Image
+              src={image}
+              alt={imageAlt}
+              widths={[420, 640, 900]}
+              sizes="(min-width: 1024px) 420px, 92vw"
+              loading="eager"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          {caption && <p class="mt-3 text-xs leading-relaxed text-muted">{caption}</p>}
+        </div>
+      )}
+    </div>
   </div>
 </section>

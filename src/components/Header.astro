@@ -1,68 +1,217 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
+import Icon from './Icon.astro';
 import Arrow from './Arrow.astro';
 import { nav, site } from '../data/site';
+
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const year = new Date().getFullYear();
 ---
-<div class="bg-navy text-white/85">
-  <div class="wrap flex items-center justify-between gap-4 py-2 text-xs">
-    <p class="hidden sm:block">Supporting Uganda’s counselling professionals since 2002</p>
-    <p class="sm:hidden">Counsellors listen.</p>
-    <p class="flex items-center gap-4">
-      <a class="hover:text-sky" href={`mailto:${site.email}`}>{site.email}</a>
-      <a class="hidden hover:text-sky sm:inline" href="/contact/">Contact us</a>
-    </p>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header id="site-header" class="site-header">
+  <div class="utility-bar">
+    <div class="wrap flex h-10 items-center justify-between gap-6 text-[0.7rem]">
+      <p class="hidden items-center gap-2 sm:flex">
+        <span class="inline-block h-1.5 w-1.5 rounded-full bg-ochre"></span>
+        Kampala, Uganda · Supporting the profession since 2002
+      </p>
+      <a href="/find-a-counsellor/" class="flex items-center gap-1.5 font-semibold text-ochre-soft sm:hidden">
+        Find a counsellor
+        <Icon name="arrow-right" class="h-3 w-3" />
+      </a>
+      <div class="flex items-center gap-4">
+        <a href="/find-a-counsellor/" class="hidden items-center gap-1.5 font-semibold text-ochre-soft transition-colors hover:text-paper sm:flex">
+          Find a counsellor
+          <Icon name="arrow-right" class="h-3 w-3" />
+        </a>
+        <a href={`mailto:${site.email}`} class="hidden transition-colors hover:text-paper md:inline">{site.email}</a>
+        <a href={site.phones[0].href} class="transition-colors hover:text-paper">{site.phones[0].label}</a>
+      </div>
+    </div>
   </div>
-</div>
-<header class="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
-  <div class="wrap flex h-20 items-center justify-between gap-6">
-    <a href="/" class="flex items-center gap-3" aria-label="Uganda Counselling Association home">
-      <Image src={logo} alt="" width={52} height={54} class="h-12 w-auto" loading="eager" />
+
+  <div class="wrap flex h-[4.6rem] items-center justify-between gap-6">
+    <a href="/" class="group flex items-center gap-3">
+      <Image src={logo} alt="" width={52} height={54} class="h-11 w-auto transition-transform duration-500 group-hover:scale-[1.03]" loading="eager" />
       <span class="leading-tight">
-        <span class="block font-display text-lg font-semibold text-ink sm:text-xl">Uganda Counselling Association</span>
-        <span class="block text-[0.68rem] font-medium uppercase tracking-[0.16em] text-body">Counsellors listen</span>
+        <span class="block font-display text-[1.02rem] font-medium tracking-tight text-ink sm:text-[1.15rem]">Uganda Counselling Association</span>
+        <span class="block text-[0.6rem] font-semibold uppercase tracking-[0.19em] text-muted">Counsellors listen</span>
       </span>
     </a>
 
-    <nav aria-label="Main" class="hidden items-center gap-8 lg:flex">
+    <nav aria-label="Main" class="hidden items-center gap-6 lg:flex xl:gap-8">
       {nav.map((n) => (
-        <a href={n.href} aria-current={isActive(n.href) && !n.external ? 'page' : undefined}
-           class:list={['border-b-2 py-1 text-[0.95rem] font-medium transition-colors hover:text-sky-deep', isActive(n.href) && !n.external ? 'border-sky text-ink' : 'border-transparent text-body']}>
+        <a
+          href={n.href}
+          aria-current={isActive(n.href) && !n.external ? 'page' : undefined}
+          class="nav-link"
+        >
           {n.label}
         </a>
       ))}
-      <a href={site.registerUrl} class="btn btn-primary !py-2.5">Become a member <Arrow /></a>
     </nav>
 
-    <button id="menu-btn" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line text-navy lg:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
-      <svg id="ic-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg id="ic-close" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <div class="flex items-center gap-2.5">
+      <a href={site.registerUrl} class="btn btn-primary btn-sm hidden lg:inline-flex">
+        Become a member
+        <Arrow />
+      </a>
+      <button
+        id="menu-btn"
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ochre hover:text-ochre-deep lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <Icon name="menu" class="h-5 w-5" />
+      </button>
+    </div>
+  </div>
+
+  <noscript>
+    <nav class="wrap border-t border-line py-3 lg:hidden" aria-label="Mobile navigation">
+      <div class="grid gap-1">
+        {nav.map((item) => (
+          <a href={item.href} class="py-2 text-base font-medium text-ink">{item.label}</a>
+        ))}
+        <a href={site.registerUrl} class="btn btn-primary mt-2">Become a member</a>
+        <a href="/find-a-counsellor/" class="btn btn-outline mt-2">Find a counsellor</a>
+      </div>
+    </nav>
+  </noscript>
+</header>
+
+<div id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+  <div class="wrap flex items-center justify-between border-b border-line py-4">
+    <a href="/" class="flex items-center gap-3" aria-label="Uganda Counselling Association — home">
+      <Image src={logo} alt="" width={44} height={46} class="h-10 w-auto" loading="eager" />
+      <span class="font-display text-base font-medium text-ink">Uganda Counselling Association</span>
+    </a>
+    <button
+      id="menu-close"
+      type="button"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ochre hover:text-ochre-deep"
+      aria-label="Close menu"
+    >
+      <Icon name="close" class="h-5 w-5" />
     </button>
   </div>
 
-  <nav id="mobile-nav" aria-label="Mobile" class="hidden border-t border-line bg-surface lg:hidden">
-    <div class="wrap flex flex-col py-3">
-      {nav.map((n) => (
-        <a href={n.href} class:list={['border-b border-line/70 py-3.5 text-lg font-medium', isActive(n.href) && !n.external ? 'text-sky-deep' : 'text-ink']}>{n.label}</a>
+  <div class="wrap flex-1 py-7">
+    <nav aria-label="Mobile">
+      {nav.map((n, i) => (
+        <a
+          href={n.href}
+          class="mobile-menu__item mobile-menu__link"
+          style={`--i:${i}`}
+          aria-current={isActive(n.href) && !n.external ? 'page' : undefined}
+        >
+          {n.label}
+          <span>0{i + 1}</span>
+        </a>
       ))}
-      <a href={site.registerUrl} class="btn btn-primary my-4">Become a member <Arrow /></a>
-    </div>
-  </nav>
-</header>
+    </nav>
 
-<script is:inline>
-  (function () {
-    var b = document.getElementById('menu-btn'), m = document.getElementById('mobile-nav');
-    var o = document.getElementById('ic-open'), c = document.getElementById('ic-close');
-    b.addEventListener('click', function () {
-      var open = b.getAttribute('aria-expanded') === 'true';
-      b.setAttribute('aria-expanded', String(!open));
-      b.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
-      m.classList.toggle('hidden', open);
-      o.classList.toggle('hidden', !open);
-      c.classList.toggle('hidden', open);
+    <div class="mt-8 grid gap-3">
+      <a href={site.registerUrl} class="btn btn-primary">
+        Become a member
+        <Arrow />
+      </a>
+      <a href="/find-a-counsellor/" class="btn btn-outline">Find a counsellor</a>
+    </div>
+
+    <div class="mt-9 grid gap-3 border-t border-line pt-6 text-sm">
+      <a href={`mailto:${site.email}`} class="flex items-center gap-3 text-ink">
+        <Icon name="mail" class="h-4 w-4 text-ochre-deep" />
+        {site.email}
+      </a>
+      <a href={site.phones[0].href} class="flex items-center gap-3 text-ink">
+        <Icon name="phone" class="h-4 w-4 text-ochre-deep" />
+        {site.phones[0].label}
+      </a>
+      <p class="flex items-start gap-3 text-muted">
+        <Icon name="pin" class="mt-0.5 h-4 w-4 shrink-0 text-ochre-deep" />
+        UHMG Building, 2nd Floor, F-10, Martyrs’ Crescent, Ntinda, Kampala
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap border-t border-line py-4 text-[0.7rem] uppercase tracking-[0.16em] text-muted">
+    {year} · Uganda Counselling Association
+  </div>
+</div>
+
+<script>
+  const header = document.getElementById('site-header');
+  const menu = document.getElementById('mobile-menu');
+  const openBtn = document.getElementById('menu-btn');
+  const closeBtn = document.getElementById('menu-close');
+
+  if (header) {
+    const syncHeader = () => header.setAttribute('data-scrolled', String(window.scrollY > 24));
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
+  }
+
+  if (menu && openBtn && closeBtn) {
+    let lastFocus: HTMLElement | null = null;
+
+    const focusables = () =>
+      Array.from(
+        menu.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.offsetParent !== null);
+
+    const openMenu = () => {
+      lastFocus = document.activeElement as HTMLElement;
+      menu.hidden = false;
+      requestAnimationFrame(() => menu.classList.add('is-open'));
+      document.body.classList.add('no-scroll');
+      openBtn.setAttribute('aria-expanded', 'true');
+      openBtn.setAttribute('aria-label', 'Close menu');
+      closeBtn.focus();
+    };
+
+    const closeMenu = () => {
+      menu.classList.remove('is-open');
+      menu.hidden = true;
+      document.body.classList.remove('no-scroll');
+      openBtn.setAttribute('aria-expanded', 'false');
+      openBtn.setAttribute('aria-label', 'Open menu');
+      lastFocus?.focus();
+    };
+
+    openBtn.addEventListener('click', openMenu);
+    closeBtn.addEventListener('click', closeMenu);
+
+    menu.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (target.closest('a')) closeMenu();
     });
-  })();
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !menu.hidden) closeMenu();
+      if (event.key !== 'Tab' || menu.hidden) return;
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024 && !menu.hidden) closeMenu();
+    });
+  }
 </script>
