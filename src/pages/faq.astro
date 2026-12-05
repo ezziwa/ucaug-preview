@@ -76,7 +76,7 @@ const grouped = faqCategories.map((category) => ({
 
         <div class="mt-8 space-y-10" data-faq-groups>
           {grouped.map((group) => (
-            <section id={group.id} data-faq-group={group.id} class="scroll-mt-28">
+            <section id={group.id} data-faq-group={group.id} >
               <h2 class="text-2xl">{group.label}</h2>
               <div class="mt-4 border-t border-line" data-accordion>
                 {group.items.map((item, i) => (

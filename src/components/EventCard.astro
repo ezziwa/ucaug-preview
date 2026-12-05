@@ -13,7 +13,7 @@ const { event, href, index = 0 } = Astro.props;
 const isExternal = href?.startsWith('http') ?? false;
 const Tag = (href ? 'a' : 'div') as 'a';
 ---
-<div data-reveal style={`--d:${index * 70}ms`} id={event.slug} class="scroll-mt-28">
+<div data-reveal style={`--d:${index * 70}ms`} id={event.slug}>
   <Tag
     href={href}
     target={isExternal ? '_blank' : undefined}
