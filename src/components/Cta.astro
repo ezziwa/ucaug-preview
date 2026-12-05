@@ -1,0 +1,21 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Arrow from './Arrow.astro';
+import { site } from '../data/site';
+interface Props { title?: string; text?: string; }
+const { title = 'Let’s raise the standard of care, together.', text = 'Join Uganda’s professional counselling community and help shape a healthier future.' } = Astro.props;
+---
+<section class="bg-navy text-white">
+  <div class="wrap section grid items-center gap-10 !py-16 lg:grid-cols-12 lg:!py-20">
+    <div class="space-y-5 lg:col-span-8">
+      <Eyebrow light>A place to belong</Eyebrow>
+      <h2 class="text-4xl !text-white sm:text-5xl">{title}</h2>
+    </div>
+    <div class="space-y-5 lg:col-span-4 lg:text-right">
+      <p class="text-white/85">{text}</p>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        <a href={site.registerUrl} class="btn btn-sky">Start your application <Arrow /></a>
+      </div>
+    </div>
+  </div>
+</section>

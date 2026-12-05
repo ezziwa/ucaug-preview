@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact us" description="Contact the Uganda Counselling Association: UHMG Building, Martyrs' Crescent, Ntinda, Kampala. Call, email or send us a message.">
+  <PageHero eyebrow="Get in touch" title="Contact us" intro="Questions about membership, training or the profession? We are happy to help." />
+
+  <section class="section">
+    <div class="wrap grid gap-14 lg:grid-cols-12">
+      <div class="space-y-9 lg:col-span-5">
+        <div>
+          <h2 class="text-2xl">Visit us</h2>
+          <address class="mt-3 space-y-0.5 text-lg not-italic leading-relaxed">
+            {site.address.map((l) => <p>{l}</p>)}
+            <p class="text-body">{site.poBox}</p>
+          </address>
+          <a href={site.mapUrl} class="mt-3 inline-block font-semibold text-navy underline underline-offset-4 hover:text-sky-deep" rel="noopener">Open in Google Maps</a>
+        </div>
+        <div>
+          <h2 class="text-2xl">Call or write</h2>
+          <ul class="mt-3 space-y-2 text-lg">
+            {site.phones.map((p) => <li><a class="font-medium text-ink hover:text-sky-deep" href={p.href}>{p.label}</a></li>)}
+            <li><a class="font-medium text-ink hover:text-sky-deep break-all" href={`mailto:${site.email}`}>{site.email}</a></li>
+          </ul>
+          <a href={site.whatsapp} class="btn btn-outline mt-5" rel="noopener">Message on WhatsApp</a>
+        </div>
+        <div>
+          <h2 class="text-2xl">Office hours</h2>
+          <dl class="mt-3 text-lg">
+            {site.hours.map(([d, h]) => <div class="flex justify-between gap-4 border-b border-line py-2"><dt>{d}</dt><dd class="font-medium">{h}</dd></div>)}
+          </dl>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="rounded-lg bg-mist p-7 sm:p-10">
+          <h2 class="text-3xl ">Send us a message</h2>
+          <p id="form-status" class="mt-4 hidden rounded-lg px-5 py-4 font-medium" role="status"></p>
+          <form action="/send-message.php" method="post" class="mt-6 space-y-5">
+            <div class="absolute -left-[9999px]" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <div>
+              <label for="name" class="block font-medium">Your name</label>
+              <input id="name" name="name" required maxlength="100" autocomplete="name" class="mt-2 w-full rounded-lg border border-line bg-white px-4 py-3.5 text-lg focus:border-sky focus:outline-none" />
+            </div>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="email" class="block font-medium">Email</label>
+                <input id="email" name="email" type="email" required maxlength="150" autocomplete="email" class="mt-2 w-full rounded-lg border border-line bg-white px-4 py-3.5 text-lg focus:border-sky focus:outline-none" />
+              </div>
+              <div>
+                <label for="phone" class="block font-medium">Phone <span class="font-normal text-ink/60">(optional)</span></label>
+                <input id="phone" name="phone" type="tel" maxlength="30" autocomplete="tel" class="mt-2 w-full rounded-lg border border-line bg-white px-4 py-3.5 text-lg focus:border-sky focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label for="subject" class="block font-medium">What is it about?</label>
+              <select id="subject" name="subject" class="mt-2 w-full rounded-lg border border-line bg-white px-4 py-3.5 text-lg focus:border-sky focus:outline-none">
+                <option>Membership</option><option>Training and events</option><option>Accreditation or licensure</option><option>Partnership</option><option>Something else</option>
+              </select>
+            </div>
+            <div>
+              <label for="message" class="block font-medium">Message</label>
+              <textarea id="message" name="message" rows="6" required maxlength="3000" class="mt-2 w-full rounded-lg border border-line bg-white px-4 py-3.5 text-lg focus:border-sky focus:outline-none"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-full sm:w-auto">Send message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (function () {
+    var q = new URLSearchParams(location.search), el = document.getElementById('form-status');
+    if (q.get('sent') === '1') { el.textContent = 'Thank you. Your message has been sent. We will reply by email or phone.'; el.className = 'mt-4 rounded-lg bg-white px-5 py-4 font-medium text-navy'; }
+    else if (q.get('error')) { el.textContent = 'Your message could not be sent. Please check the form and try again, or email ' + 'counsellingassn@gmail.com' + '.'; el.className = 'mt-4 rounded-lg bg-white px-5 py-4 font-medium text-red-700'; }
+  })();
+</script>

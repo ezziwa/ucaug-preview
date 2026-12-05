@@ -1,0 +1,112 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import { keyResultAreas, benefits, president, team } from '../data/site';
+import panel from '../assets/photos/panel-forced-migration.jpg';
+import ethics from '../assets/photos/code-of-ethics.jpg';
+import presidentPhoto from '../assets/photos/president.jpg';
+const initials = (n: string) => n.replace(/,.*$/, '').split(' ').map((p) => p[0]).slice(0, 2).join('');
+---
+<Base title="About" description="About the Uganda Counselling Association: our story since 2002, vision, mission, key result areas, the benefits of membership and our leadership.">
+  <PageHero eyebrow="About us" title="A professional home for counsellors in Uganda" intro="Since 2002, UCA has worked to create an enabling environment for the ethical and professional practice of counselling." />
+
+  <section class="section">
+    <div class="wrap grid items-center gap-14 lg:grid-cols-12">
+      <div class="prose-uca lg:col-span-6">
+        <Eyebrow>Who we are</Eyebrow>
+        <h2 class="mt-5 text-4xl sm:text-5xl">A body that brings counsellors together</h2>
+        <p>The Uganda Counselling Association is a body that brings together counselling professionals and practitioners in Uganda, with a mission to create an enabling environment for the ethical and professional practice of counselling.</p>
+        <p>UCA was formed in March 2002. Today it has more than 4,000 members and about 50 corporate organisations, including institutions of higher learning, non-governmental organisations, private counselling firms and government departments.</p>
+        <p>We advocate the role and relevance of counselling in improving psychological wellbeing and mental health, and in promoting social justice in our contemporary and diverse communities.</p>
+      </div>
+      <div class="lg:col-span-6">
+        <Image src={panel} alt="A UCA member speaking on a panel at a regional conference in Kampala" widths={[480, 720, 900]} sizes="(min-width: 1024px) 560px, 92vw" class="aspect-[4/3] w-full rounded-lg object-cover shadow-lg" />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-mist section !py-16 lg:!py-20">
+    <div class="wrap grid gap-6 md:grid-cols-2">
+      <div class="rounded-lg border border-line bg-white p-8 sm:p-10">
+        <Eyebrow>Vision</Eyebrow>
+        <p class="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">Professional counselling embraced.</p>
+      </div>
+      <div class="rounded-lg bg-navy p-8 text-white sm:p-10">
+        <Eyebrow light>Mission</Eyebrow>
+        <p class="mt-4 text-lg leading-relaxed text-white/90">To promote professionalism in counselling through training, practice, research and development of members and other stakeholders in Uganda.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid gap-16 lg:grid-cols-2">
+      <div>
+        <Eyebrow>Our focus</Eyebrow>
+        <h2 class="mt-5 text-3xl sm:text-4xl">Six key result areas</h2>
+        <ul class="mt-8 divide-y divide-line border-y border-line">
+          {keyResultAreas.map((k, i) => <li class="flex gap-5 py-4 text-lg"><span class="w-6 text-sm font-semibold text-sky-deep">0{i + 1}</span>{k}</li>)}
+        </ul>
+      </div>
+      <div>
+        <Eyebrow>Membership</Eyebrow>
+        <h2 class="mt-5 text-3xl sm:text-4xl">What members gain</h2>
+        <ul class="mt-8 space-y-4">
+          {benefits.map((b) => (
+            <li class="flex gap-3 leading-snug">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-sky-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+              <span class="text-body">{b}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-mist section">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <Image src={ethics} alt="Cover of The Counsellors’ Code of Ethics, second edition, November 2020" widths={[360, 600]} sizes="(min-width: 1024px) 340px, 70vw" class="mx-auto w-full max-w-xs rounded shadow-xl shadow-ink/20" />
+      </div>
+      <div class="prose-uca lg:col-span-8">
+        <Eyebrow>Publications</Eyebrow>
+        <h2 class="mt-5 text-3xl sm:text-4xl">Our products and programmes</h2>
+        <p>The Counsellors’ Code of Ethics (second edition, November 2020) sets the standard of conduct that every UCA member practises by.</p>
+        <p>The Counsellor magazine shares news, ideas and research from the profession, and our quarterly training fellowships help members keep growing in their practice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="leadership">
+    <div class="wrap">
+      <Eyebrow>Leadership</Eyebrow>
+      <h2 class="mt-5 text-4xl sm:text-5xl">The people who lead UCA</h2>
+
+      <div class="mt-12 grid items-stretch overflow-hidden rounded-lg bg-navy text-white md:grid-cols-12">
+        <div class="md:col-span-5">
+          <Image src={presidentPhoto} alt={`${president.honorific} ${president.name}, President of UCA`} widths={[480, 720]} sizes="(min-width: 768px) 440px, 92vw" class="h-full w-full object-cover object-top" />
+        </div>
+        <div class="flex flex-col justify-center p-8 md:col-span-7 md:p-14">
+          <Eyebrow light>{president.role}</Eyebrow>
+          <h3 class="mt-5 text-4xl !text-white sm:text-5xl">{president.honorific} {president.name}</h3>
+          <p class="mt-4 text-lg text-white/80">{president.title}</p>
+        </div>
+      </div>
+
+      <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {team.map((m) => (
+          <li class="rounded-lg border border-line bg-white p-6">
+            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-tint font-display text-xl text-ink" aria-hidden="true">{initials(m.name)}</span>
+            <h3 class="mt-4 text-xl">{m.name}</h3>
+            <p class="mt-1 text-sm font-semibold text-sky-deep">{m.role}</p>
+            <p class="mt-2 text-sm leading-relaxed text-body">{m.title}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { nav, site } from '../data/site';
+const year = new Date().getFullYear();
+const label = 'text-xs font-semibold uppercase tracking-[0.14em] text-white/55';
+---
+<footer class="mt-auto bg-ink text-white/80">
+  <div class="wrap grid gap-12 py-16 md:grid-cols-12">
+    <div class="space-y-5 md:col-span-4">
+      <div class="flex items-center gap-3">
+        <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-white"><Image src={logo} alt="" width={44} height={46} class="h-10 w-auto" /></span>
+        <span class="font-display text-xl text-white">Uganda Counselling Association</span>
+      </div>
+      <p class="max-w-xs leading-relaxed text-white/65">Promoting professionalism in counselling through training, practice, research and development of members and other stakeholders in Uganda.</p>
+    </div>
+    <div class="space-y-4 md:col-span-2">
+      <p class={label}>Explore</p>
+      <ul class="space-y-2.5">{nav.map((n) => <li><a class="hover:text-sky" href={n.href}>{n.label}</a></li>)}</ul>
+    </div>
+    <div class="space-y-4 md:col-span-2">
+      <p class={label}>Get involved</p>
+      <ul class="space-y-2.5">
+        <li><a class="hover:text-sky" href={site.registerUrl}>Become a member</a></li>
+        <li><a class="hover:text-sky" href="/services/#membership">Membership fees</a></li>
+        <li><a class="hover:text-sky" href="/contact/">Partner with us</a></li>
+      </ul>
+    </div>
+    <div class="space-y-4 md:col-span-4">
+      <p class={label}>Contact</p>
+      <address class="space-y-1 not-italic">
+        {site.address.map((l) => <p>{l}</p>)}
+        <p>{site.poBox}</p>
+      </address>
+      <p><a class="hover:text-sky" href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p>{site.phones.map((p, i) => <><a class="hover:text-sky" href={p.href}>{p.label}</a>{i < site.phones.length - 1 ? ', ' : ''}</>)}</p>
+      <p class="text-white/55">Mon–Fri, 8:00 AM–5:00 PM. Closed at weekends.</p>
+      {site.social.twitter && <p><a href={site.social.twitter} class="hover:text-sky" rel="noopener">@counsellingug on X</a></p>}
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="wrap flex flex-col justify-between gap-2 py-6 text-xs text-white/55 sm:flex-row">
+      <p>© {year} {site.name}. All rights reserved.</p>
+      <p>Counsellors listen.</p>
+    </div>
+  </div>
+</footer>

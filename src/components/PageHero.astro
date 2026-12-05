@@ -1,0 +1,14 @@
+---
+import Eyebrow from './Eyebrow.astro';
+interface Props { eyebrow: string; title: string; intro?: string; }
+const { eyebrow, title, intro } = Astro.props;
+---
+<section class="relative overflow-hidden bg-navy text-white">
+  <svg class="absolute -right-32 -top-40 h-[34rem] w-[34rem] text-white/[0.06]" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="currentColor"/></svg>
+  <svg class="absolute -bottom-px left-0 w-full text-surface" viewBox="0 0 1440 60" preserveAspectRatio="none" height="40" aria-hidden="true"><path fill="currentColor" d="M0 60V30C360 -10 900 70 1440 15V60z"/></svg>
+  <div class="wrap relative pb-24 pt-16 lg:pb-32 lg:pt-24">
+    <Eyebrow light>{eyebrow}</Eyebrow>
+    <h1 class="mt-5 max-w-3xl text-4xl !text-white sm:text-5xl lg:text-6xl">{title}</h1>
+    {intro && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">{intro}</p>}
+  </div>
+</section>

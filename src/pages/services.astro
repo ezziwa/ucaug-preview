@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import { site, services, memberships } from '../data/site';
+import training from '../assets/photos/training-audience.jpg';
+const ugx = (n: number) => 'UGX ' + n.toLocaleString('en-UG');
+---
+<Base title="Services" description="UCA services: advocacy, consultancy, training forums, licensure, accreditation, supervision, publication and research. Membership categories and fees.">
+  <PageHero eyebrow="What we do" title="Services and membership" intro="What UCA offers the counselling profession, and how to join." />
+
+  <section class="section">
+    <div class="wrap grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <Eyebrow>Our services</Eyebrow>
+        <h2 class="mt-5 text-4xl sm:text-5xl">Seven ways we support the profession</h2>
+        <Image src={training} alt="Participants at a UCA training session" widths={[480, 720]} sizes="(min-width: 1024px) 380px, 92vw" class="mt-8 hidden aspect-[4/3] w-full rounded-lg object-cover lg:block" />
+      </div>
+      <ul class="divide-y divide-line border-y border-line lg:col-span-8">
+        {services.map((s) => (
+          <li class="py-6">
+            <h3 class="text-2xl text-ink">{s.title}</h3>
+            <p class="mt-2 max-w-2xl text-lg leading-relaxed text-body">{s.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-mist section" id="membership">
+    <div class="wrap">
+      <Eyebrow>Membership</Eyebrow>
+      <h2 class="mt-5 text-4xl sm:text-5xl">Membership categories</h2>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-body">Nine categories, from students to institutions. Fees are annual membership fees in Uganda shillings. Where documents are needed, attach copies when you apply.</p>
+
+      <div class="mt-10 overflow-x-auto rounded-lg bg-white">
+        <table class="w-full min-w-[40rem] text-left">
+          <thead class="border-b border-line text-sm text-body">
+            <tr><th scope="col" class="p-5 font-semibold">Category</th><th scope="col" class="p-5 font-semibold">Who it is for</th><th scope="col" class="p-5 text-right font-semibold">Fee</th></tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {memberships.map((m) => (
+              <tr class="align-top">
+                <th scope="row" class="p-5 font-display text-lg text-ink">{m.name}</th>
+                <td class="p-5 leading-relaxed text-body">{m.who}{m.docs && <span class="mt-1 block text-sm text-body">Documents: {m.docs}</span>}</td>
+                <td class="whitespace-nowrap p-5 text-right font-semibold text-ink">{ugx(m.fee)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <div class="rounded-lg bg-navy p-8 text-white">
+          <h3 class="text-2xl !text-white">Apply online</h3>
+          <p class="mt-3 leading-relaxed text-white/85">Submit your application and supporting documents, and follow its progress, on our membership portal.</p>
+          <a href={site.registerUrl} class="btn btn-sky mt-6">Start your application</a>
+        </div>
+        <div class="rounded-lg border border-line bg-white p-8">
+          <h3 class="text-2xl">How to pay</h3>
+          <dl class="mt-4 space-y-3 leading-snug">
+            <div><dt class="text-sm text-body">Bank</dt><dd class="font-medium">{site.payment.bank}</dd></div>
+            <div><dt class="text-sm text-body">Account number and title</dt><dd class="font-medium">{site.payment.account}, {site.payment.accountTitle}</dd></div>
+            <div><dt class="text-sm text-body">Mobile money</dt><dd class="font-medium">{site.payment.momo} ({site.payment.accountTitle})</dd></div>
+          </dl>
+          <p class="mt-4 text-sm leading-relaxed text-body">You can also pay cash at the UCA office. If someone pays on your behalf, they should use one of the methods above or bring the money to the office, and ask for a receipt.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Cta title="Not sure which category fits?" text="Tell us your qualification and we will point you to the right one." />
+</Base>
