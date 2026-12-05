@@ -8,5 +8,8 @@ export default defineConfig({
   build: { format: 'directory' },
   compressHTML: true,
   integrations: [sitemap()],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    server: { watch: { ignored: ['**/resources/**', '**/audit/**'] } },
+  },
 });

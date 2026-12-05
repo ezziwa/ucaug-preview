@@ -5,13 +5,58 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
   # Force HTTPS
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
   # Drop www
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 </IfModule>
+
+# ---------------------------------------------------------------------------
+# Retired WordPress pages
+# ---------------------------------------------------------------------------
+RedirectMatch 301 ^/contacts/?$ /contact/
+RedirectMatch 301 ^/about-us/?$ /about/
+RedirectMatch 301 ^/service-details/?$ /services/
+RedirectMatch 301 ^/appointment/?$ /find-a-counsellor/
+RedirectMatch 301 ^/no-access/?$ /
+RedirectMatch 301 ^/news-and-updates/?$ https://news.ucaug.org/
+
+# ---------------------------------------------------------------------------
+# Retired blog posts now live on the WordPress news site
+# ---------------------------------------------------------------------------
+Redirect 301 /why-counselling-matters-restoring-hope-one-conversation-at-a-time/ https://news.ucaug.org/why-counselling-matters-restoring-hope-one-conversation-at-a-time/
+Redirect 301 /the-growing-importance-of-mental-health-awareness-in-uganda/ https://news.ucaug.org/the-growing-importance-of-mental-health-awareness-in-uganda/
+Redirect 301 /uca-presidents-end-of-year-message/ https://news.ucaug.org/uca-presidents-end-of-year-message/
+Redirect 301 /counselling-and-mental-health-dialogue/ https://news.ucaug.org/counselling-and-mental-health-dialogue/
+Redirect 301 /4th-uca-students-symposium/ https://news.ucaug.org/4th-uca-students-symposium/
+Redirect 301 /womens-day-celebration/ https://news.ucaug.org/womens-day-celebration/
+Redirect 301 /eid-mubarak/ https://news.ucaug.org/eid-mubarak/
+Redirect 301 /uca-students-symposium-2026/ https://news.ucaug.org/uca-students-symposium-2026/
+Redirect 301 /uca-students-symposium-keynote-speaker/ https://news.ucaug.org/uca-students-symposium-keynote-speaker/
+Redirect 301 /uca-students-symposium-presenter/ https://news.ucaug.org/uca-students-symposium-presenter/
+Redirect 301 /uca-symposium-presenter-2/ https://news.ucaug.org/uca-symposium-presenter-2/
+Redirect 301 /uca-students-symposium-presenter-3/ https://news.ucaug.org/uca-students-symposium-presenter-3/
+Redirect 301 /official-poster-for-the-uca-students-symposium-presenters-2026/ https://news.ucaug.org/official-poster-for-the-uca-students-symposium-presenters-2026/
+Redirect 301 /press-conference-on-mental-health-matters-in-uganda/ https://news.ucaug.org/press-conference-on-mental-health-matters-in-uganda/
+Redirect 301 /verify-your-counselors-credentials/ https://news.ucaug.org/verify-your-counselors-credentials/
+Redirect 301 /2nd-national-counsellors-summit-2026/ https://news.ucaug.org/2nd-national-counsellors-summit-2026/
+Redirect 301 /count-down-for-the-2nd-national-counsellors-summit/ https://news.ucaug.org/count-down-for-the-2nd-national-counsellors-summit/
+Redirect 301 /annual-general-meeting-notice/ https://news.ucaug.org/annual-general-meeting-notice/
+Redirect 301 /uca-agm-and-new-board-members-voting/ https://news.ucaug.org/uca-agm-and-new-board-members-voting/
+Redirect 301 /uganda-counselling-association-strategic-plan-2026-2030-launched/ https://news.ucaug.org/uganda-counselling-association-strategic-plan-2026-2030-launched/
+Redirect 301 /uganda-counselling-association-proudly-welcomes-its-8th-president-2026-2029/ https://news.ucaug.org/uganda-counselling-association-proudly-welcomes-its-8th-president-2026-2029/
+Redirect 301 /uganda-counselling-association-proudly-introduces-the-vice-president-2026-2029/ https://news.ucaug.org/uganda-counselling-association-proudly-introduces-the-vice-president-2026-2029/
+Redirect 301 /world-mental-health-day-celebrations-and-national-mental-health-run-2026/ https://news.ucaug.org/world-mental-health-day-celebrations-and-national-mental-health-run-2026/
+RedirectMatch 301 ^/wishing-you-all-a-happy-independence-day.*$ https://news.ucaug.org/
+
+# WordPress feeds and author archives
+RedirectMatch 301 ^/feed/?$ https://news.ucaug.org/feed/
+RedirectMatch 301 ^/author/.+$ https://news.ucaug.org/
+RedirectMatch 301 ^/category/.+$ https://news.ucaug.org/
 
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml application/json
@@ -22,6 +67,7 @@ ErrorDocument 404 /404.html
   ExpiresByType image/webp "access plus 1 year"
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
@@ -32,4 +78,5 @@ ErrorDocument 404 /404.html
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set X-Frame-Options "SAMEORIGIN"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
