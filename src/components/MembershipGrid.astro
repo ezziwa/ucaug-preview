@@ -1,0 +1,108 @@
+---
+import Icon from './Icon.astro';
+import Arrow from './Arrow.astro';
+import { site, memberships } from '../data/site';
+
+const ugx = (n: number) => 'UGX ' + n.toLocaleString('en-UG');
+const groupLabel: Record<string, string> = {
+  professional: 'Professional',
+  student: 'Student',
+  organisation: 'Organisational',
+};
+const groupIcon: Record<string, string> = {
+  professional: 'award',
+  student: 'graduation',
+  organisation: 'building',
+};
+const filters = [
+  { id: 'all', label: 'All categories' },
+  { id: 'professional', label: 'Professional' },
+  { id: 'student', label: 'Student' },
+  { id: 'organisation', label: 'Organisational' },
+];
+---
+<div data-membership>
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter membership categories">
+      {filters.map((filter) => (
+        <button
+          type="button"
+          class="chip shrink-0"
+          data-filter={filter.id}
+          aria-pressed={filter.id === 'all' ? 'true' : 'false'}
+        >
+          {filter.label}
+        </button>
+      ))}
+    </div>
+    <p class="text-xs text-muted" data-membership-count aria-live="polite">Showing all {memberships.length} categories</p>
+  </div>
+
+  <div class="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-membership-grid data-reveal>
+    {memberships.map((membership) => (
+      <article class="fee-card" data-group={membership.group} data-name={membership.name}>
+        <div class="flex items-start justify-between gap-4">
+          <p class="fee-group">{groupLabel[membership.group]}</p>
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ochre-soft/40 text-ochre-deep">
+            <Icon name={groupIcon[membership.group]} class="h-4 w-4" />
+          </span>
+        </div>
+        <h3 class="mt-3 text-[1.35rem] leading-[1.1]">{membership.name}</h3>
+        <p class="fee-value mt-3">
+          {ugx(membership.fee)}
+          <span class="font-body text-xs font-normal tracking-normal text-muted">/ year</span>
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-body">{membership.who}</p>
+
+        <details>
+          <summary>
+            Documents needed
+            <Icon name="plus" class="h-4 w-4 text-ochre-deep" />
+          </summary>
+          <p class="mt-2 text-xs leading-relaxed text-muted">{membership.docs}</p>
+        </details>
+
+        <a href={site.registerUrl} class="link-arrow mt-4 text-sm">
+          Apply for this category
+          <Arrow />
+        </a>
+      </article>
+    ))}
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-membership]');
+
+  if (root) {
+    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-group]'));
+    const count = root.querySelector<HTMLElement>('[data-membership-count]');
+
+    const apply = (group: string) => {
+      chips.forEach((chip) => {
+        chip.setAttribute('aria-pressed', String(chip.dataset.filter === group));
+      });
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const show = group === 'all' || card.dataset.group === group;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (count) {
+        count.textContent =
+          group === 'all'
+            ? `Showing all ${visible} categories`
+            : `Showing ${visible} ${group === 'organisation' ? 'organisational' : group} ${visible === 1 ? 'category' : 'categories'}`;
+      }
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => apply(chip.dataset.filter || 'all'));
+    });
+
+    apply('all');
+  }
+</script>

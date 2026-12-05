@@ -1,0 +1,112 @@
+---
+import Arrow from './Arrow.astro';
+
+interface Props {
+  variant: 'find' | 'verify';
+}
+const { variant } = Astro.props;
+const isFind = variant === 'find';
+const prefix = `request-${variant}`;
+---
+<form action="/send-message.php" method="post" class="space-y-5" data-protected>
+  <input type="hidden" name="form" value={variant} />
+  <input type="hidden" name="subject" value={isFind ? 'Find a counsellor' : 'Verify a counsellor'} />
+  <input type="hidden" name="return" value="/find-a-counsellor/" />
+  <input type="hidden" name="_ts" value="" />
+
+  <div class="absolute -left-[9999px]" aria-hidden="true">
+    <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for={`${prefix}-name`} class="label">Your name</label>
+      <input id={`${prefix}-name`} name="name" required maxlength="100" autocomplete="name" class="field" />
+    </div>
+    <div>
+      <label for={`${prefix}-email`} class="label">Email</label>
+      <input id={`${prefix}-email`} name="email" type="email" required maxlength="150" autocomplete="email" class="field" />
+    </div>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for={`${prefix}-phone`} class="label">Phone <span class="font-normal text-muted">(optional)</span></label>
+      <input id={`${prefix}-phone`} name="phone" type="tel" maxlength="30" autocomplete="tel" class="field" />
+    </div>
+    {isFind ? (
+      <div>
+        <label for={`${prefix}-location`} class="label">City or district</label>
+        <input id={`${prefix}-location`} name="location" required maxlength="80" class="field" placeholder="e.g. Kampala" />
+      </div>
+    ) : (
+      <div>
+        <label for={`${prefix}-organisation`} class="label">Organisation <span class="font-normal text-muted">(optional)</span></label>
+        <input id={`${prefix}-organisation`} name="organisation" maxlength="120" class="field" />
+      </div>
+    )}
+  </div>
+
+  {isFind ? (
+    <>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for={`${prefix}-looking`} class="label">I am looking for</label>
+          <select id={`${prefix}-looking`} name="looking_for" class="field" required>
+            <option value="">Choose one</option>
+            <option>Individual counselling</option>
+            <option>Couples counselling</option>
+            <option>Family counselling</option>
+            <option>Child or adolescent counselling</option>
+            <option>Group support</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div>
+          <label for={`${prefix}-language`} class="label">Preferred language</label>
+          <select id={`${prefix}-language`} name="language" class="field">
+            <option>English</option>
+            <option>Luganda</option>
+            <option>Another language</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for={`${prefix}-message`} class="label">Anything else? <span class="font-normal text-muted">(optional)</span></label>
+        <textarea id={`${prefix}-message`} name="message" rows="3" maxlength="1000" class="field" placeholder="A sentence about what you need — please do not include clinical details."></textarea>
+      </div>
+    </>
+  ) : (
+    <>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for={`${prefix}-counsellor`} class="label">Counsellor’s full name</label>
+          <input id={`${prefix}-counsellor`} name="counsellor" required maxlength="120" class="field" />
+        </div>
+        <div>
+          <label for={`${prefix}-number`} class="label">UCA membership number <span class="font-normal text-muted">(if known)</span></label>
+          <input id={`${prefix}-number`} name="membership_number" maxlength="40" class="field" />
+        </div>
+      </div>
+      <div>
+        <label for={`${prefix}-message`} class="label">Anything else? <span class="font-normal text-muted">(optional)</span></label>
+        <textarea id={`${prefix}-message`} name="message" rows="3" maxlength="1000" class="field" placeholder="Where did you meet this counsellor, or what do you need to check?"></textarea>
+      </div>
+    </>
+  )}
+
+  <label class="flex items-start gap-3 text-sm leading-relaxed text-body">
+    <input type="checkbox" name="consent" value="yes" required class="checkbox mt-1" />
+    <span>I agree that UCA may contact me about this request.</span>
+  </label>
+
+  <p class="text-xs leading-relaxed text-muted">
+    We use your details only to respond to this request. Please do not share clinical or other
+    sensitive information in this form.
+  </p>
+
+  <button type="submit" class="btn btn-primary w-full sm:w-auto">
+    {isFind ? 'Send my request' : 'Request verification'}
+    <Arrow />
+  </button>
+</form>

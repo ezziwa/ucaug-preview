@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Icon from '../components/Icon.astro';
+import Arrow from '../components/Arrow.astro';
+import { faqs, faqCategories } from '../data/faqs';
+import speaker from '../assets/photos/speaker.jpg';
+
+const grouped = faqCategories.map((category) => ({
+  ...category,
+  items: faqs.filter((faq) => faq.category === category.id),
+}));
+---
+<Base
+  title="Questions and answers"
+  description="Answers to common questions about UCA membership, fees, finding and verifying a counsellor, the Code of Ethics, training and events."
+>
+  <PageHero
+    eyebrow="Questions and answers"
+    title="Questions, answered."
+    intro="Membership, finding a counsellor, standards and events — the things people ask us most. If your question is not here, ask us directly."
+    image={speaker}
+    imageAlt="A UCA member speaking at a professional event"
+    caption="A UCA member speaking at a professional event."
+  />
+
+  <section class="section">
+    <div class="wrap grid min-w-0 gap-10 lg:grid-cols-12">
+      <aside class="min-w-0 lg:col-span-3">
+        <div class="lg:sticky lg:top-28">
+          <Eyebrow>Browse</Eyebrow>
+          <div class="mt-4 flex flex-wrap gap-2 lg:flex-col lg:items-start" role="group" aria-label="Filter questions by topic">
+            <button type="button" class="chip shrink-0 lg:w-full lg:justify-between" data-faq-filter="all" aria-pressed="true">
+              All questions
+              <span class="text-[0.65rem] opacity-60">{faqs.length}</span>
+            </button>
+            {faqCategories.map((category) => (
+              <button type="button" class="chip shrink-0 lg:w-full lg:justify-between" data-faq-filter={category.id} aria-pressed="false">
+                {category.label}
+                <span class="text-[0.65rem] opacity-60">{grouped.find((group) => group.id === category.id)?.items.length}</span>
+              </button>
+            ))}
+          </div>
+
+          <div class="card card-pad mt-8 hidden lg:block">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-ochre-soft/40 text-ochre-deep">
+              <Icon name="mail" class="h-5 w-5" />
+            </span>
+            <h2 class="mt-4 text-xl">Still have a question?</h2>
+            <p class="mt-2 text-sm leading-relaxed text-body">
+              Send us a message and the team will point you in the right direction.
+            </p>
+            <a href="/contact/" class="link-arrow mt-4 text-sm">
+              Contact us
+              <Arrow />
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="min-w-0 lg:col-span-9">
+        <div class="relative">
+          <Icon name="search" class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+          <input
+            id="faq-search"
+            type="search"
+            class="field pl-11"
+            placeholder="Search questions, fees, verification…"
+            autocomplete="off"
+            aria-label="Search questions"
+          />
+        </div>
+        <p class="mt-3 text-xs text-muted" data-faq-count aria-live="polite">{faqs.length} questions</p>
+
+        <div class="mt-8 space-y-10" data-faq-groups>
+          {grouped.map((group) => (
+            <section id={group.id} data-faq-group={group.id} class="scroll-mt-28">
+              <h2 class="text-2xl">{group.label}</h2>
+              <div class="mt-4 border-t border-line" data-accordion>
+                {group.items.map((item, i) => (
+                  <details
+                    class="faq-item"
+                    data-faq-item
+                    data-category={group.id}
+                    data-text={`${item.q} ${item.a}`.toLowerCase()}
+                    open={group.id === 'membership' && i === 0}
+                  >
+                    <summary class="faq-summary">
+                      {item.q}
+                      <Icon name="plus" class="faq-icon h-4 w-4 shrink-0 text-ochre-deep" />
+                    </summary>
+                    <div class="faq-answer">{item.a}</div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <div id="faq-empty" class="hidden border border-line bg-cream p-6" role="status">
+          <p class="font-display text-xl text-ink">No questions matched that search.</p>
+          <p class="mt-2 text-sm text-body">
+            Try a different word, or <a class="underline underline-offset-2" href="/contact/">ask us directly</a>.
+          </p>
+        </div>
+
+        <div class="card card-pad mt-10 lg:hidden">
+          <h2 class="text-xl">Still have a question?</h2>
+          <p class="mt-2 text-sm leading-relaxed text-body">
+            Send us a message and the team will point you in the right direction.
+          </p>
+          <a href="/contact/" class="link-arrow mt-4 text-sm">
+            Contact us
+            <Arrow />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Cta
+    title="Didn’t find what you needed?"
+    text="The team is happy to help with membership, training, verification or a question about the profession."
+    primaryLabel="Contact UCA"
+    primaryHref="/contact/"
+    secondaryLabel="Find a counsellor"
+    secondaryHref="/find-a-counsellor/"
+  />
+</Base>
+
+<script>
+  const search = document.getElementById('faq-search') as HTMLInputElement | null;
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-faq-item]'));
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-faq-group]'));
+  const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-faq-filter]'));
+  const count = document.querySelector<HTMLElement>('[data-faq-count]');
+  const empty = document.getElementById('faq-empty');
+
+  if (items.length) {
+    let activeCategory = 'all';
+
+    const normalize = (value: string) =>
+      value
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    const refresh = () => {
+      const terms = normalize(search?.value ?? '')
+        .split(/\s+/)
+        .filter(Boolean);
+
+      let visible = 0;
+
+      items.forEach((item) => {
+        const categoryMatch = activeCategory === 'all' || item.dataset.category === activeCategory;
+        const haystack = normalize(item.dataset.text ?? '');
+        const textMatch = terms.every((term) => haystack.includes(term));
+        const show = categoryMatch && textMatch;
+        item.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      groups.forEach((group) => {
+        const groupItems = Array.from(group.querySelectorAll<HTMLElement>('[data-faq-item]'));
+        group.hidden = groupItems.every((item) => item.hidden);
+      });
+
+      if (count) {
+        count.textContent = `${visible} ${visible === 1 ? 'question' : 'questions'}`;
+      }
+
+      if (empty) empty.classList.toggle('hidden', visible !== 0);
+    };
+
+    filters.forEach((filter) => {
+      filter.addEventListener('click', () => {
+        activeCategory = filter.dataset.faqFilter || 'all';
+        filters.forEach((button) => {
+          button.setAttribute('aria-pressed', String(button === filter));
+        });
+        refresh();
+      });
+    });
+
+    search?.addEventListener('input', refresh);
+    refresh();
+  }
+</script>

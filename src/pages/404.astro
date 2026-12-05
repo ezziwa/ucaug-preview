@@ -1,10 +1,55 @@
 ---
 import Base from '../layouts/Base.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Icon from '../components/Icon.astro';
+import Arrow from '../components/Arrow.astro';
 ---
-<Base title="Page not found" description="This page could not be found.">
-  <section class="wrap section text-center">
-    <h1 class="text-5xl font-semibold">We could not find that page</h1>
-    <p class="mx-auto mt-5 max-w-lg text-lg text-ink/75">The address may have changed. Start from the home page or contact us.</p>
-    <div class="mt-8 flex justify-center gap-3"><a href="/" class="btn btn-primary">Go home</a><a href="/contact/" class="btn btn-outline">Contact us</a></div>
+<Base title="Page not found" description="This page could not be found." noindex>
+  <section class="section">
+    <div class="wrap grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-7">
+        <Eyebrow>404</Eyebrow>
+        <h1 class="mt-5">This page has <span class="accent-italic">moved on.</span></h1>
+        <p class="lede mt-6">
+          The address may have changed, or the page may no longer exist. Start from the home page or
+          use one of the links below.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/" class="btn btn-primary">
+            Go home
+            <Arrow />
+          </a>
+          <a href="/contact/" class="btn btn-outline">Contact us</a>
+        </div>
+
+        <div class="mt-10 grid gap-3 border-t border-line pt-6 sm:grid-cols-2">
+          <a href="/services/" class="flex items-center justify-between gap-4 text-sm font-medium text-ink transition-colors hover:text-ochre-deep">
+            Services
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+          <a href="/find-a-counsellor/" class="flex items-center justify-between gap-4 text-sm font-medium text-ink transition-colors hover:text-ochre-deep">
+            Find a counsellor
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+          <a href="/events/" class="flex items-center justify-between gap-4 text-sm font-medium text-ink transition-colors hover:text-ochre-deep">
+            Events
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+          <a href="/faq/" class="flex items-center justify-between gap-4 text-sm font-medium text-ink transition-colors hover:text-ochre-deep">
+            Questions and answers
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="relative mx-auto flex aspect-[4/5] max-w-sm items-center justify-center rounded-[999px_999px_.5rem_.5rem] border border-ochre/30 bg-cream">
+          <p class="font-display text-[7rem] leading-none text-ochre">404</p>
+          <p class="absolute bottom-6 left-0 right-0 text-center text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-muted">
+            Counsellors listen
+          </p>
+        </div>
+      </div>
+    </div>
   </section>
 </Base>

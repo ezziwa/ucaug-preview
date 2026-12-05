@@ -2,111 +2,357 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
 import Cta from '../components/Cta.astro';
 import Eyebrow from '../components/Eyebrow.astro';
-import { keyResultAreas, benefits, president, team } from '../data/site';
-import panel from '../assets/photos/panel-forced-migration.jpg';
-import ethics from '../assets/photos/code-of-ethics.jpg';
-import presidentPhoto from '../assets/photos/president.jpg';
-const initials = (n: string) => n.replace(/,.*$/, '').split(' ').map((p) => p[0]).slice(0, 2).join('');
+import Icon from '../components/Icon.astro';
+import Arrow from '../components/Arrow.astro';
+import { site, values, focusAreas } from '../data/site';
+import { timeline } from '../data/timeline';
+import { president, team, pastPresident } from '../data/team';
+import ministry from '../assets/photos/ministry.jpg';
+import conversation from '../assets/photos/conversation.jpg';
+import code from '../assets/photos/code-of-ethics.jpg';
+
+const planUrl = `${site.newsUrl}/uganda-counselling-association-strategic-plan-2026-2030-launched/`;
 ---
-<Base title="About" description="About the Uganda Counselling Association: our story since 2002, vision, mission, key result areas, the benefits of membership and our leadership.">
-  <PageHero eyebrow="About us" title="A professional home for counsellors in Uganda" intro="Since 2002, UCA has worked to create an enabling environment for the ethical and professional practice of counselling." />
+<Base
+  title="About"
+  description="The Uganda Counselling Association: our story since 2002, vision, mission, values, strategic plan 2026–2030, leadership and publications."
+>
+  <PageHero
+    eyebrow="About UCA"
+    title="A professional home for counsellors in Uganda."
+    intro="Since March 2002, we have brought counselling professionals together to protect the public, strengthen practice and grow the profession."
+    image={ministry}
+    imageAlt="UCA members outside the Ministry of Health in Kampala"
+    caption="UCA members with partners at the Ministry of Health, Kampala."
+  />
 
+  <!-- Story -->
   <section class="section">
-    <div class="wrap grid items-center gap-14 lg:grid-cols-12">
-      <div class="prose-uca lg:col-span-6">
-        <Eyebrow>Who we are</Eyebrow>
-        <h2 class="mt-5 text-4xl sm:text-5xl">A body that brings counsellors together</h2>
-        <p>The Uganda Counselling Association is a body that brings together counselling professionals and practitioners in Uganda, with a mission to create an enabling environment for the ethical and professional practice of counselling.</p>
-        <p>UCA was formed in March 2002. Today it has more than 4,000 members and about 50 corporate organisations, including institutions of higher learning, non-governmental organisations, private counselling firms and government departments.</p>
-        <p>We advocate the role and relevance of counselling in improving psychological wellbeing and mental health, and in promoting social justice in our contemporary and diverse communities.</p>
-      </div>
+    <div class="wrap grid gap-14 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-6">
-        <Image src={panel} alt="A UCA member speaking on a panel at a regional conference in Kampala" widths={[480, 720, 900]} sizes="(min-width: 1024px) 560px, 92vw" class="aspect-[4/3] w-full rounded-lg object-cover shadow-lg" />
+        <Eyebrow index="01">Who we are</Eyebrow>
+        <h2 class="mt-5">A body that brings counsellors <span class="accent-italic">together.</span></h2>
+        <div class="prose-uca mt-7">
+          <p>
+            The Uganda Counselling Association is a body that brings together counselling
+            professionals and practitioners in Uganda, with a mission to create an enabling
+            environment for the ethical and professional practice of counselling.
+          </p>
+          <p>
+            UCA was formed in March 2002. Today it has more than 4,000 members and about 50 corporate
+            organisations, including institutions of higher learning, non-governmental organisations,
+            private counselling firms and government departments.
+          </p>
+          <p>
+            We advocate the role and relevance of counselling in improving psychological wellbeing and
+            mental health, and in promoting social justice in our contemporary and diverse communities.
+          </p>
+        </div>
+        <div class="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
+          <div>
+            <p class="font-display text-3xl leading-none text-ink">2002</p>
+            <p class="mt-2 text-xs text-muted">Founded in Kampala</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl leading-none text-ink">4,000+</p>
+            <p class="mt-2 text-xs text-muted">Members across Uganda</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl leading-none text-ink">50+</p>
+            <p class="mt-2 text-xs text-muted">Corporate and institutional members</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <figure data-reveal="image" class="frame aspect-[4/3.4]">
+          <Image
+            src={conversation}
+            alt="Two counsellors in conversation"
+            widths={[480, 720, 1000]}
+            sizes="(min-width: 1024px) 560px, 92vw"
+            loading="lazy"
+            class="h-full w-full object-cover object-top"
+          />
+        </figure>
+        <figcaption class="mt-3 flex items-start justify-between gap-4 text-xs text-muted">
+          <span>Two counsellors in conversation at a UCA event.</span>
+          <span class="shrink-0">Photo: UCA</span>
+        </figcaption>
       </div>
     </div>
   </section>
 
-  <section class="bg-mist section !py-16 lg:!py-20">
-    <div class="wrap grid gap-6 md:grid-cols-2">
-      <div class="rounded-lg border border-line bg-white p-8 sm:p-10">
-        <Eyebrow>Vision</Eyebrow>
-        <p class="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">Professional counselling embraced.</p>
+  <!-- Vision, mission, mandate -->
+  <section class="border-y border-line bg-cream">
+    <div class="wrap grid gap-12 py-16 lg:grid-cols-12 lg:items-start lg:py-24">
+      <div class="lg:col-span-5">
+        <Eyebrow>Our vision</Eyebrow>
+        <p class="quote mt-5">
+          A recognised and vibrant counselling profession, contributing to a
+          <em>mentally healthy nation.</em>
+        </p>
       </div>
-      <div class="rounded-lg bg-navy p-8 text-white sm:p-10">
-        <Eyebrow light>Mission</Eyebrow>
-        <p class="mt-4 text-lg leading-relaxed text-white/90">To promote professionalism in counselling through training, practice, research and development of members and other stakeholders in Uganda.</p>
+      <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+        <div class="card card-pad">
+          <Eyebrow>Mission</Eyebrow>
+          <p class="mt-4 text-base leading-relaxed text-body">
+            To promote and sustain professional counselling practice through advocacy, capacity
+            building, research and collaboration.
+          </p>
+        </div>
+        <div class="card card-pad bg-ink text-paper">
+          <Eyebrow light>Mandate</Eyebrow>
+          <p class="mt-4 text-base leading-relaxed text-paper/80">
+            To uphold the highest standards of counselling practice while advocating for professional
+            recognition and support for practitioners nationwide.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- Values -->
   <section class="section">
-    <div class="wrap grid gap-16 lg:grid-cols-2">
-      <div>
-        <Eyebrow>Our focus</Eyebrow>
-        <h2 class="mt-5 text-3xl sm:text-4xl">Six key result areas</h2>
-        <ul class="mt-8 divide-y divide-line border-y border-line">
-          {keyResultAreas.map((k, i) => <li class="flex gap-5 py-4 text-lg"><span class="w-6 text-sm font-semibold text-sky-deep">0{i + 1}</span>{k}</li>)}
-        </ul>
+    <div class="wrap">
+      <SectionHead
+        eyebrow="What we stand for"
+        index="02"
+        intro="Six values shape how the association works and what members commit to."
+      >
+        The standards behind the <span class="accent-italic">standard.</span>
+      </SectionHead>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {values.map((value, i) => (
+          <div data-reveal style={`--d:${i * 60}ms`} class="card card-pad">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-ochre-soft/40 text-ochre-deep">
+              <Icon name={value.icon} class="h-5 w-5" />
+            </span>
+            <h3 class="mt-5 text-xl">{value.name}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-body">{value.text}</p>
+          </div>
+        ))}
       </div>
-      <div>
-        <Eyebrow>Membership</Eyebrow>
-        <h2 class="mt-5 text-3xl sm:text-4xl">What members gain</h2>
-        <ul class="mt-8 space-y-4">
-          {benefits.map((b) => (
-            <li class="flex gap-3 leading-snug">
-              <svg class="mt-0.5 h-5 w-5 shrink-0 text-sky-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
-              <span class="text-body">{b}</span>
+    </div>
+  </section>
+
+  <!-- Strategic plan -->
+  <section class="section bg-sand">
+    <div class="wrap grid gap-12 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-5 lg:sticky lg:top-28">
+        <Eyebrow index="03">Strategy</Eyebrow>
+        <h2 class="mt-5">Our plan for <span class="accent-italic">2026–2030.</span></h2>
+        <p class="lede mt-6">
+          Approved by the AGM and launched in August 2026, the plan sets out how we will strengthen
+          counselling services across Uganda over the next five years.
+        </p>
+        <a href={planUrl} target="_blank" class="link-arrow mt-6">
+          Read the announcement
+          <Icon name="arrow-up-right" class="h-4 w-4" />
+        </a>
+      </div>
+
+      <div class="lg:col-span-7">
+        <ol class="border-y border-line">
+          {focusAreas.map((area, i) => (
+            <li class="grid grid-cols-[3rem_1fr] items-baseline gap-4 border-b border-line py-5 last:border-0">
+              <span class="font-display text-lg text-ochre-deep">0{i + 1}</span>
+              <span class="text-lg leading-snug text-ink">{area}</span>
             </li>
           ))}
-        </ul>
+        </ol>
+        <p class="mt-4 text-xs text-muted">The six focus areas of the Strategic Plan 2026–2030.</p>
       </div>
     </div>
   </section>
 
-  <section class="bg-mist section">
-    <div class="wrap grid items-center gap-12 lg:grid-cols-12">
-      <div class="lg:col-span-4">
-        <Image src={ethics} alt="Cover of The Counsellors’ Code of Ethics, second edition, November 2020" widths={[360, 600]} sizes="(min-width: 1024px) 340px, 70vw" class="mx-auto w-full max-w-xs rounded shadow-xl shadow-ink/20" />
+  <!-- Timeline -->
+  <section class="section">
+    <div class="wrap grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+        <Eyebrow index="04">Our story</Eyebrow>
+        <h2 class="mt-5">A story that keeps <span class="accent-italic">growing.</span></h2>
+        <p class="lede mt-6">
+          From a small group of practitioners in 2002 to a national community of more than 4,000
+          members.
+        </p>
       </div>
-      <div class="prose-uca lg:col-span-8">
-        <Eyebrow>Publications</Eyebrow>
-        <h2 class="mt-5 text-3xl sm:text-4xl">Our products and programmes</h2>
-        <p>The Counsellors’ Code of Ethics (second edition, November 2020) sets the standard of conduct that every UCA member practises by.</p>
-        <p>The Counsellor magazine shares news, ideas and research from the profession, and our quarterly training fellowships help members keep growing in their practice.</p>
+
+      <div class="lg:col-span-8">
+        <div class="timeline" data-inview>
+          <span class="timeline-line" aria-hidden="true"></span>
+          {timeline.map((item, i) => (
+            <div class="timeline-item" data-reveal style={`--d:${i * 80}ms`}>
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <p class="timeline-year">{item.year}</p>
+              <h3 class="mt-2 text-2xl">{item.title}</h3>
+              <p class="mt-2 max-w-xl text-sm leading-relaxed text-body">{item.text}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="leadership">
+  <!-- Leadership -->
+  <section id="leadership" class="section scroll-mt-24 bg-cream">
     <div class="wrap">
-      <Eyebrow>Leadership</Eyebrow>
-      <h2 class="mt-5 text-4xl sm:text-5xl">The people who lead UCA</h2>
+      <SectionHead
+        eyebrow="Leadership"
+        index="05"
+        intro="The board is elected by members at the Annual General Meeting."
+      >
+        The people who <span class="accent-italic">lead UCA.</span>
+      </SectionHead>
 
-      <div class="mt-12 grid items-stretch overflow-hidden rounded-lg bg-navy text-white md:grid-cols-12">
-        <div class="md:col-span-5">
-          <Image src={presidentPhoto} alt={`${president.honorific} ${president.name}, President of UCA`} widths={[480, 720]} sizes="(min-width: 768px) 440px, 92vw" class="h-full w-full object-cover object-top" />
+      <div class="mt-12 overflow-hidden rounded bg-ink md:grid md:grid-cols-12">
+        <div class="relative md:col-span-5">
+          <Image
+            src={president.image}
+            alt={president.alt}
+            widths={[480, 720, 1000]}
+            sizes="(min-width: 768px) 440px, 92vw"
+            loading="lazy"
+            class="h-full max-h-[20rem] w-full object-cover object-top sm:max-h-[34rem]"
+          />
         </div>
-        <div class="flex flex-col justify-center p-8 md:col-span-7 md:p-14">
-          <Eyebrow light>{president.role}</Eyebrow>
-          <h3 class="mt-5 text-4xl !text-white sm:text-5xl">{president.honorific} {president.name}</h3>
-          <p class="mt-4 text-lg text-white/80">{president.title}</p>
+        <div class="flex flex-col justify-center p-7 md:col-span-7 md:p-12">
+          <Eyebrow light>{president.role} · {president.term}</Eyebrow>
+          <h3 class="mt-5 text-[2.2rem] leading-[1.02] text-paper sm:text-5xl">
+            {president.honorific} {president.name}
+          </h3>
+          <p class="mt-3 text-sm text-ochre-soft">{president.title}</p>
+          <blockquote class="mt-7 border-l border-ochre-soft/40 pl-5 font-display text-xl italic leading-snug text-paper/85">
+            “{president.quote}”
+          </blockquote>
         </div>
       </div>
 
-      <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {team.map((m) => (
-          <li class="rounded-lg border border-line bg-white p-6">
-            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-tint font-display text-xl text-ink" aria-hidden="true">{initials(m.name)}</span>
-            <h3 class="mt-4 text-xl">{m.name}</h3>
-            <p class="mt-1 text-sm font-semibold text-sky-deep">{m.role}</p>
-            <p class="mt-2 text-sm leading-relaxed text-body">{m.title}</p>
+      <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {team.map((member, i) => (
+          <li data-reveal style={`--d:${i * 60}ms`}>
+            <article class="card card-hover flex h-full overflow-hidden sm:block">
+              <div class="portrait w-24 shrink-0 rounded-none sm:w-full">
+                <Image
+                  src={member.image}
+                  alt={member.alt}
+                  widths={[360, 540, 720]}
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 96px"
+                  loading="lazy"
+                  class={`h-full w-full object-cover object-top ${member.name === 'Lutaaya Ashiraf' ? 'saturate-[0.82]' : ''}`}
+                />
+              </div>
+              <div class="flex flex-1 flex-col justify-center p-4 sm:p-5">
+                <p class="text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-ochre-deep">{member.role}</p>
+                <h3 class="mt-2 text-xl">{member.name}</h3>
+                <p class="mt-1 text-sm leading-relaxed text-body">{member.title}</p>
+              </div>
+            </article>
           </li>
         ))}
+
+        <li data-reveal style={`--d:${team.length * 60}ms`}>
+          <article class="card flex h-full overflow-hidden bg-paper sm:block">
+            <div class="portrait w-24 shrink-0 rounded-none opacity-90 sm:w-full">
+              <Image
+                src={pastPresident.image}
+                alt={pastPresident.alt}
+                widths={[360, 540, 720]}
+                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 96px"
+                loading="lazy"
+                class="h-full w-full object-cover object-top"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-center p-4 sm:p-5">
+              <p class="text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-muted">{pastPresident.role}</p>
+              <h3 class="mt-2 text-xl">{pastPresident.name}</h3>
+              <p class="mt-1 text-sm leading-relaxed text-body">{pastPresident.title}</p>
+            </div>
+          </article>
+        </li>
       </ul>
     </div>
   </section>
 
-  <Cta />
+  <!-- Publications -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead
+        eyebrow="Publications"
+        index="06"
+        intro="Practical guidance, ethical standards and research for the profession."
+      >
+        Ethics, practice and <span class="accent-italic">research.</span>
+      </SectionHead>
+
+      <div class="mt-10 grid gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <figure>
+            <div class="frame aspect-[3/4] bg-cream">
+              <Image
+                src={code}
+                alt="Cover of The Counsellors’ Code of Ethics, second edition, November 2020"
+                widths={[320, 480, 720]}
+                sizes="(min-width: 1024px) 320px, 70vw"
+                loading="lazy"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <figcaption class="mt-3 text-xs leading-relaxed text-muted">
+              The Counsellors’ Code of Ethics, second edition, November 2020.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="lg:col-span-8">
+          <div class="grid gap-4">
+            <div class="card card-pad">
+              <div class="flex items-start justify-between gap-4">
+                <h3>The Counsellors’ Code of Ethics</h3>
+                <Icon name="shield" class="h-5 w-5 shrink-0 text-ochre-deep" />
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-body">
+                The standard of conduct that every UCA member practises by — covering
+                confidentiality, competence, boundaries, supervision and complaints.
+              </p>
+            </div>
+            <div class="card card-pad">
+              <div class="flex items-start justify-between gap-4">
+                <h3>The Counsellor magazine</h3>
+                <Icon name="book" class="h-5 w-5 shrink-0 text-ochre-deep" />
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-body">
+                News, ideas and research from the profession, written for practitioners, students and
+                the organisations that employ them.
+              </p>
+            </div>
+            <div class="card card-pad">
+              <div class="flex items-start justify-between gap-4">
+                <h3>Research and guidance</h3>
+                <Icon name="file" class="h-5 w-5 shrink-0 text-ochre-deep" />
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-body">
+                Research on counselling in Uganda and practical guidance that helps members respond to
+                the realities of their communities.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-5">
+            <a href="/contact/" class="link-arrow">Ask for copies</a>
+            <p class="text-xs text-muted">Print copies are available from the UCA office.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Cta
+    title="Help us build the next chapter."
+    text="Whether you are starting out or have decades of practice, there is a place for you in the profession."
+  />
 </Base>

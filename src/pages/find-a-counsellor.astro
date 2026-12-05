@@ -1,0 +1,254 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Icon from '../components/Icon.astro';
+import Arrow from '../components/Arrow.astro';
+import RequestForm from '../components/RequestForm.astro';
+import { site } from '../data/site';
+import conversation from '../assets/photos/conversation.jpg';
+
+const lookFor = [
+  'Is the counsellor a UCA member, and in which category?',
+  'Do they have a recognised qualification in counselling or psychology?',
+  'Have they worked with the concern you are bringing?',
+  'Do they receive regular supervision and keep their practice accountable?',
+  'Are fees, confidentiality and boundaries explained clearly at the start?',
+];
+
+const ask = [
+  'Are you a UCA member? What is your membership number?',
+  'What is your training, and how long have you practised?',
+  'How do you work, and roughly how long might this take?',
+  'What are your fees, and what is your cancellation policy?',
+  'How do you handle confidentiality and its limits?',
+];
+---
+<Base
+  title="Find or verify a counsellor"
+  description="Find a UCA counsellor or verify a counsellor's UCA membership. Guidance on what to look for, questions to ask and how to check credentials."
+>
+  <PageHero
+    eyebrow="For the public"
+    title="Find a counsellor you can trust."
+    intro="UCA can help you understand your options, check a counsellor’s credentials and take the first step with confidence."
+    tone="sand"
+    image={conversation}
+    imageAlt="Two counsellors in conversation"
+    caption="A conversation can be the first step."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="crisis">
+        <p class="font-semibold text-ink">If you or someone else is in immediate danger</p>
+        <p class="mt-1 text-sm leading-relaxed text-body">
+          Call <a class="underline underline-offset-2" href="tel:999">999</a> or go to the nearest
+          hospital emergency department. UCA is a professional association, not an emergency service.
+        </p>
+      </div>
+
+      <p
+        id="request-status"
+        class="form-status mt-6 hidden"
+        role="status"
+        data-form-status
+        data-success="Thank you. Your request has been sent to UCA. We will respond as soon as we can."
+        data-error="Your request could not be sent. Please check the form and try again, or email us directly."
+      ></p>
+
+      <div data-tabs class="mt-8">
+        <div role="tablist" aria-label="Counsellor services" class="grid grid-cols-2 border-b border-line sm:flex sm:gap-10">
+          <button
+            id="tab-find"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="find"
+            class="tab w-full text-center text-[0.78rem] leading-tight sm:w-auto sm:text-[0.92rem]"
+          >
+            I’m looking for a counsellor
+          </button>
+          <button
+            id="tab-verify"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="verify"
+            class="tab w-full text-center text-[0.78rem] leading-tight sm:w-auto sm:text-[0.92rem]"
+          >
+            I want to verify a counsellor
+          </button>
+        </div>
+
+        <!-- Find -->
+        <div id="find" role="tabpanel" aria-labelledby="tab-find" class="is-active scroll-mt-28 pt-10">
+          <div class="grid gap-12 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+              <Eyebrow index="01">Start here</Eyebrow>
+              <h2 class="mt-4">A first conversation can change things.</h2>
+              <p class="lede mt-4">
+                You do not need to have the right words. A good counsellor will help you find them.
+              </p>
+
+              <ol class="mt-8 space-y-6">
+                <li class="flex gap-4">
+                  <span class="font-display text-xl leading-none text-ochre-deep">01</span>
+                  <div>
+                    <h3 class="text-xl">Think about what you need</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-body">
+                      Individual, couples, family or child counselling? A particular language, location
+                      or budget? A little clarity helps us point you well.
+                    </p>
+                  </div>
+                </li>
+                <li class="flex gap-4">
+                  <span class="font-display text-xl leading-none text-ochre-deep">02</span>
+                  <div>
+                    <h3 class="text-xl">Send us a request</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-body">
+                      Tell us your location and the kind of support you are looking for. We will help
+                      you connect with a UCA member.
+                    </p>
+                  </div>
+                </li>
+                <li class="flex gap-4">
+                  <span class="font-display text-xl leading-none text-ochre-deep">03</span>
+                  <div>
+                    <h3 class="text-xl">Ask before you begin</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-body">
+                      Check qualifications, membership, fees and confidentiality. You are allowed to
+                      ask questions — a good counsellor expects them.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+
+              <h3 class="mt-10 text-2xl">What to look for</h3>
+              <ul class="mt-4 grid gap-3">
+                {lookFor.map((item) => (
+                  <li class="flex items-start gap-3 text-sm leading-relaxed">
+                    <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-ochre-deep" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <h3 class="mt-9 text-2xl">Questions to ask</h3>
+              <ul class="mt-4 divide-y divide-line border-y border-line">
+                {ask.map((item) => (
+                  <li class="flex items-start gap-3 py-3 text-sm leading-relaxed">
+                    <Icon name="quote" class="mt-0.5 h-4 w-4 shrink-0 text-ochre-deep" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <p class="mt-6 max-w-xl text-xs leading-relaxed text-muted">
+                UCA does not endorse individual practitioners. These questions help you make an
+                informed choice; they are not a substitute for your own judgement.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="card card-pad">
+                <h3 class="text-2xl">Request a referral</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">
+                  Tell us what you need. The team will respond with next steps.
+                </p>
+                <div class="mt-6">
+                  <RequestForm variant="find" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verify -->
+        <div id="verify" role="tabpanel" aria-labelledby="tab-verify" class="scroll-mt-28 pt-10">
+          <div class="grid gap-12 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+              <Eyebrow index="02">Check the basics</Eyebrow>
+              <h2 class="mt-4">Before you begin, check who you are working with.</h2>
+              <p class="lede mt-4">
+                Ask for the counsellor’s full name and UCA membership number, then contact us. We will
+                tell you what our records show.
+              </p>
+
+              <div class="mt-8 grid gap-4 sm:grid-cols-2">
+                <div class="card card-pad">
+                  <p class="text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-ochre-deep">What we can confirm</p>
+                  <ul class="mt-4 grid gap-3">
+                    {[
+                      'Whether the person appears on our membership records',
+                      'Their membership category',
+                      'Whether their membership is current',
+                    ].map((item) => (
+                      <li class="flex items-start gap-2.5 text-sm leading-relaxed">
+                        <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-ochre-deep" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="card card-pad bg-cream">
+                  <p class="text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-muted">What we cannot confirm</p>
+                  <ul class="mt-4 grid gap-3">
+                    {[
+                      'Clinical competence or the quality of their work',
+                      'Whether they are the right fit for you',
+                      'The outcome of counselling',
+                    ].map((item) => (
+                      <li class="flex items-start gap-2.5 text-sm leading-relaxed">
+                        <Icon name="compass" class="mt-0.5 h-4 w-4 shrink-0 text-muted" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="mt-8 border-l border-ochre/60 pl-5">
+                <p class="font-display text-xl text-ink">If the counsellor is not a UCA member</p>
+                <p class="mt-2 max-w-xl text-sm leading-relaxed text-body">
+                  They may still be a qualified practitioner. Ask about their training, experience and
+                  supervision. UCA membership is one signal of professional standing, not the only one.
+                </p>
+              </div>
+
+              <div class="mt-8 flex flex-wrap items-center gap-4 border-t border-line pt-6">
+                <p class="text-sm text-body">Are you a UCA member? Keep your details current.</p>
+                <a href={site.registerUrl} class="link-arrow text-sm">
+                  Manage your membership
+                  <Arrow />
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="card card-pad">
+                <h3 class="text-2xl">Request a verification</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">
+                  Send us the counsellor’s details and we will check our records.
+                </p>
+                <div class="mt-6">
+                  <RequestForm variant="verify" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Cta
+    title="Care you can check."
+    text="A stronger profession protects the public. Membership, standards and verification work together."
+    primaryLabel="Contact UCA"
+    primaryHref="/contact/"
+    secondaryLabel="Become a member"
+    secondaryHref={site.registerUrl}
+  />
+</Base>

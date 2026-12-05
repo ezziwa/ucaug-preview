@@ -3,147 +3,461 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
 import Eyebrow from '../components/Eyebrow.astro';
+import SectionHead from '../components/SectionHead.astro';
+import EventCard from '../components/EventCard.astro';
+import Icon from '../components/Icon.astro';
 import Arrow from '../components/Arrow.astro';
 import { site } from '../data/site';
-import agm from '../assets/photos/agm-2023.jpg';
-import symposium from '../assets/photos/symposium-2023.jpg';
-import moh from '../assets/photos/ministry-of-health.jpg';
-import guests from '../assets/photos/symposium-guests.jpg';
-import panel from '../assets/photos/panel-forced-migration.jpg';
+import { services } from '../data/services';
+import { events } from '../data/events';
+import { news } from '../data/news';
+import hero from '../assets/photos/hero-listening.jpg';
+import panel from '../assets/photos/panel.jpg';
+import conversation from '../assets/photos/conversation.jpg';
+import sisters from '../assets/photos/sisters.jpg';
+import visitors from '../assets/photos/visitors.jpg';
+import agm from '../assets/photos/agm.jpg';
+import training from '../assets/photos/training-audience.jpg';
+import advocacy from '../assets/photos/advocacy.jpg';
 
-const stats = [
-  ['20+', 'Years of professional leadership, since March 2002'],
-  ['4,000+', 'Members across Uganda'],
-  ['About 50', 'Corporate organisations, from universities to government departments'],
-  ['9', 'Membership categories, from students to institutions'],
-];
-const help = [
-  { n: '01', title: 'Training and development', text: 'Quarterly training fellowships and forums that help counsellors keep growing with confidence.', icon: 'M22 10v6M2 10l10-5 10 5-10 5zM6 12v5c3 3 9 3 12 0v-5', href: '/services/' },
-  { n: '02', title: 'Licensure and accreditation', text: 'A national register of practising counsellors, and approval of counsellor education courses.', icon: 'M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76ZM9 12l2 2 4-4', href: '/services/' },
-  { n: '03', title: 'Advocacy and partnerships', text: 'One voice for the profession, lobbying government and industry for the betterment of counselling.', icon: 'M3 11l18-5v12L3 14zM11.6 16.8a3 3 0 1 1-5.8-1.6', href: '/services/' },
+const fmt = (n: number) => n.toLocaleString('en-US');
+const homeEvents = events.slice(0, 3);
+const homeNews = news.slice(0, 3);
+
+const serviceCards = [
+  {
+    number: '01',
+    label: 'Standards',
+    title: 'Licensure and accreditation',
+    text: 'A national register of practising counsellors, and a quality mark for the courses that train them.',
+    href: '/services/#licensure',
+    image: agm,
+    alt: 'UCA leaders at the Annual General Meeting',
+  },
+  {
+    number: '02',
+    label: 'Growth',
+    title: 'Training and supervision',
+    text: 'Quarterly forums, practical CPD and reflective supervision that keep good counsellors growing.',
+    href: '/services/#training',
+    image: training,
+    alt: 'Participants at a UCA training session',
+  },
+  {
+    number: '03',
+    label: 'Voice',
+    title: 'Advocacy and partnerships',
+    text: 'One voice for the profession — in government, in industry and in the public conversation.',
+    href: '/services/#advocacy',
+    image: advocacy,
+    alt: 'UCA members with the Prime Minister of Uganda',
+  },
 ];
 ---
-<Base title="Home" description="The Uganda Counselling Association brings together counselling professionals and practitioners in Uganda to promote ethical, professional counselling. Formed in 2002, with more than 4,000 members.">
-
+<Base
+  title="Home"
+  description="The Uganda Counselling Association is the national professional body for counselling in Uganda. Setting standards, supporting practitioners and connecting people with counselling they can trust."
+>
   <!-- Hero -->
-  <section class="relative overflow-hidden bg-navy text-white">
-    <svg class="absolute -left-40 -top-40 h-[40rem] w-[40rem] text-white/[0.05]" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="currentColor"/></svg>
-    <div class="wrap relative grid items-center gap-14 py-16 lg:grid-cols-12 lg:py-24">
-      <div class="space-y-8 lg:col-span-7">
-        <Eyebrow light>Counsellors listen</Eyebrow>
-        <h1 class="text-5xl !text-white sm:text-6xl lg:text-7xl">Stronger counsellors. Healthier communities.</h1>
-        <p class="max-w-xl text-lg leading-relaxed text-white/85">We champion a trusted, ethical and accessible counselling profession, so that every Ugandan can find the support they deserve.</p>
-        <div class="flex flex-wrap gap-4">
-          <a href={site.registerUrl} class="btn btn-sky">Join the association <Arrow /></a>
-          <a href="/services/" class="btn btn-outline-light">Explore our work <Arrow /></a>
+  <section class="relative overflow-hidden bg-paper">
+    <div class="pointer-events-none absolute -right-48 -top-32 h-[42rem] w-[42rem] rounded-full border border-ochre/15" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-24 top-10 h-[30rem] w-[30rem] rounded-full border border-ochre/10" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-40 -left-56 h-[34rem] w-[34rem] rounded-full border border-ink/[0.06]" aria-hidden="true"></div>
+
+    <div class="wrap relative grid gap-14 pb-16 pt-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-24 lg:pt-16">
+      <div class="lg:col-span-7">
+        <div class="eyebrow hero-enter" style="--d:0ms">
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          The national professional body for counselling · Since 2002
         </div>
-      </div>
-      <div class="relative lg:col-span-5">
-        <Image src={agm} alt="UCA leaders at the 18th Annual General Meeting, July 2023" widths={[480, 720, 1000]} sizes="(min-width: 1024px) 480px, 92vw" loading="eager" class="aspect-[4/4.2] w-full rounded-lg border border-white/10 object-cover object-top shadow-2xl" />
-        <div class="absolute -bottom-6 -left-6 hidden max-w-xs rounded-lg border border-white/10 bg-ink p-6 shadow-xl sm:block">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-sky">Our vision</p>
-          <p class="mt-1 font-display text-xl leading-snug text-white">Professional counselling embraced.</p>
+
+        <h1 class="hero-enter mt-7 max-w-[13ch]" style="--d:80ms">
+          Counsellors <em class="accent-italic">listen.</em><br /> Communities heal.
+        </h1>
+
+        <p class="lede hero-enter mt-7 max-w-xl" style="--d:170ms">
+          We set the standards, support the practitioners and connect Ugandans with counselling
+          they can trust.
+        </p>
+
+        <div class="hero-enter mt-9 flex flex-wrap items-center gap-3" style="--d:250ms">
+          <a href="/find-a-counsellor/" class="btn btn-primary btn-lg">
+            Find a counsellor
+            <Arrow />
+          </a>
+          <a href={site.registerUrl} class="btn btn-outline btn-lg">Become a member</a>
         </div>
+
+        <p class="hero-enter mt-9 max-w-md border-l border-ochre/50 pl-4 text-sm leading-relaxed text-muted" style="--d:330ms">
+          <span class="font-semibold text-ink">4,000+ members</span> across Uganda — counsellors,
+          psychologists, students and the organisations that employ them.
+        </p>
       </div>
+
+      <div class="lg:col-span-5">
+        <figure class="hero-image-in relative mx-auto w-full max-w-[27rem] lg:ml-auto">
+          <span class="pointer-events-none absolute -inset-3 rounded-[999px_999px_.5rem_.5rem] border border-ochre/35" aria-hidden="true"></span>
+          <div class="portrait relative bg-cream">
+            <Image
+              src={hero}
+              alt="A UCA member smiling during a professional gathering in Kampala"
+              widths={[360, 520, 650]}
+              sizes="(min-width: 1024px) 430px, 88vw"
+              loading="eager"
+              class="h-full w-full object-cover object-top"
+            />
+            <div class="absolute bottom-4 left-4 rounded bg-paper/95 px-4 py-3 backdrop-blur">
+              <p class="font-display text-2xl leading-none text-ink">2002</p>
+              <p class="mt-1 text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-muted">A professional home</p>
+            </div>
+          </div>
+          <figcaption class="mt-5 flex items-start justify-between gap-4 text-xs leading-relaxed text-muted">
+            <span>UCA members at a professional gathering in Kampala.</span>
+            <span class="shrink-0 font-semibold text-ochre-deep">Counsellors listen.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stat band -->
+  <section class="border-y border-line bg-cream/60">
+    <div class="wrap grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:py-12">
+      {site.stats.map((stat, i) => (
+        <div class="stat" data-reveal style={`--d:${i * 70}ms`}>
+          <p class="stat-value">
+            <span data-count={stat.value}>{fmt(stat.value)}</span>{stat.suffix}
+          </p>
+          <p class="stat-label">{stat.label}</p>
+          <p class="stat-note">{stat.note}</p>
+        </div>
+      ))}
     </div>
   </section>
 
   <!-- Who we are -->
   <section class="section">
-    <div class="wrap">
-      <div class="mb-16 grid items-start gap-12 lg:grid-cols-12">
-        <div class="space-y-6 lg:col-span-7">
-          <Eyebrow>Who we are</Eyebrow>
-          <h2 class="text-4xl sm:text-5xl">We’re building a profession that heals and empowers.</h2>
+    <div class="wrap grid gap-14 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-6">
+        <Eyebrow index="01">Who we are</Eyebrow>
+        <h2 class="mt-5">
+          A professional home for the people who <span class="accent-italic">hold space</span> for others.
+        </h2>
+        <div class="prose-uca mt-7">
+          <p>
+            The Uganda Counselling Association is the national umbrella body for professional
+            counsellors and psychotherapists. Since March 2002, we have worked to create an
+            enabling environment for ethical, professional counselling.
+          </p>
+          <p>
+            Our members work in schools, hospitals, NGOs, private practice and government. Together,
+            they are building a profession that Uganda can trust.
+          </p>
         </div>
-        <div class="space-y-6 pt-2 lg:col-span-5">
-          <p class="leading-relaxed text-body">The Uganda Counselling Association brings together counselling professionals and practitioners in Uganda, with a mission to create an enabling environment for the ethical and professional practice of counselling.</p>
-          <a href="/about/" class="inline-flex items-center gap-2 font-semibold text-ink hover:text-sky-deep">Discover our story <Arrow /></a>
+        <a href="/about/" class="link-arrow mt-7">
+          Read our story
+          <Arrow />
+        </a>
+      </div>
+
+      <div class="lg:col-span-6">
+        <figure data-reveal="image" class="frame aspect-[4/3.2]">
+          <Image
+            src={panel}
+            alt="A UCA member speaking on a panel at a regional conference in Kampala"
+            widths={[480, 720, 1000]}
+            sizes="(min-width: 1024px) 560px, 92vw"
+            loading="lazy"
+            class="h-full w-full object-cover"
+          />
+        </figure>
+        <figcaption class="mt-3 flex items-start justify-between gap-4 text-xs text-muted">
+          <span>A UCA member on a regional conference panel, Kampala.</span>
+          <span class="shrink-0">Photo: UCA</span>
+        </figcaption>
+        <div class="mt-7 grid grid-cols-2 gap-5 border-t border-line pt-6">
+          <div>
+            <p class="font-display text-3xl leading-none text-ink">2002</p>
+            <p class="mt-2 text-xs leading-relaxed text-muted">Founded in Kampala, March 2002</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl leading-none text-ink">9</p>
+            <p class="mt-2 text-xs leading-relaxed text-muted">Membership categories, from students to institutions</p>
+          </div>
         </div>
       </div>
-      <dl class="grid gap-8 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-4">
-        {stats.map(([n, t]) => (
-          <div class="space-y-2">
-            <dt class="font-display text-5xl text-ink">{n}</dt>
-            <dd class="text-sm leading-relaxed text-body">{t}</dd>
-          </div>
-        ))}
-      </dl>
     </div>
   </section>
 
-  <!-- How we help -->
-  <section class="bg-mist section">
-    <div class="wrap">
-      <div class="mb-14 grid items-end gap-10 lg:grid-cols-12">
-        <div class="space-y-6 lg:col-span-7">
-          <Eyebrow>How we help</Eyebrow>
-          <h2 class="text-4xl sm:text-5xl">Standards, support and a stronger voice.</h2>
-        </div>
-        <p class="leading-relaxed text-body lg:col-span-5">Everything we do helps counsellors serve ethically, grow professionally and create lasting change.</p>
+  <!-- Vision statement -->
+  <section class="border-y border-line bg-paper">
+    <div class="wrap grid gap-8 py-14 lg:grid-cols-12 lg:items-center lg:py-20">
+      <div class="lg:col-span-3">
+        <Eyebrow>Our vision</Eyebrow>
       </div>
-      <div class="grid gap-6 md:grid-cols-3">
-        {help.map((c) => (
-          <article class="flex flex-col justify-between rounded-lg border border-line bg-white p-8 shadow-sm transition-shadow hover:shadow-md">
-            <div class="space-y-6">
-              <div class="flex items-start justify-between">
-                <span class="text-xs font-semibold text-body">{c.n}</span>
-                <span class="flex h-12 w-12 items-center justify-center rounded-full bg-tint text-sky-deep">
-                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={c.icon}/></svg>
+      <div class="lg:col-span-9">
+        <p class="quote">
+          A recognised and vibrant counselling profession, contributing to a
+          <em>mentally healthy nation.</em>
+        </p>
+        <p class="mt-5 text-sm text-muted">The future we are working towards.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section bg-cream">
+    <div class="wrap">
+      <SectionHead
+        eyebrow="What we do"
+        index="02"
+        intro="Everything we do helps counsellors serve ethically, grow professionally and create lasting change."
+        linkHref="/services/"
+        linkLabel="Explore all seven services"
+      >
+        Standards, support and a <span class="accent-italic">stronger voice.</span>
+      </SectionHead>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {serviceCards.map((card, i) => (
+          <div data-reveal style={`--d:${i * 80}ms`}>
+            <a href={card.href} class="group card card-hover flex h-full flex-col overflow-hidden">
+              <div class="relative aspect-[16/11] overflow-hidden bg-cream">
+                <Image
+                  src={card.image}
+                  alt={card.alt}
+                  widths={[400, 640, 900]}
+                  sizes="(min-width: 768px) 33vw, 92vw"
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                />
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <p class="flex items-center gap-2 text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-ochre-deep">
+                  <span class="font-display text-base tracking-normal text-muted">{card.number}</span>
+                  {card.label}
+                </p>
+                <h3 class="mt-3 text-[1.55rem] leading-[1.08]">{card.title}</h3>
+                <p class="mt-3 text-sm leading-relaxed text-body">{card.text}</p>
+                <span class="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-ink transition-colors group-hover:text-ochre-deep">
+                  Learn more
+                  <Arrow />
                 </span>
               </div>
-              <h3 class="text-2xl">{c.title}</h3>
-              <p class="text-sm leading-relaxed text-body">{c.text}</p>
-            </div>
-            <a href={c.href} class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-sky-deep">Learn more <Arrow /></a>
-          </article>
+            </a>
+          </div>
         ))}
       </div>
-      <p class="mt-10"><a href="/services/" class="inline-flex items-center gap-2 font-semibold text-ink hover:text-sky-deep">See all seven services and membership fees <Arrow /></a></p>
+
+      <div class="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-6 text-sm">
+        <span class="text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-muted">All services</span>
+        {services.map((service, i) => (
+          <>
+            <a href={`/services/#${service.slug}`} class="text-body transition-colors hover:text-ochre-deep">
+              {service.title}
+            </a>
+            {i < services.length - 1 && <span class="text-line" aria-hidden="true">·</span>}
+          </>
+        ))}
+      </div>
     </div>
   </section>
 
-  <!-- Why membership -->
-  <section class="bg-navy text-white section">
-    <div class="wrap grid items-center gap-14 lg:grid-cols-12">
-      <div class="lg:col-span-6">
-        <Image src={guests} alt="Guests at the 1st UCA Students’ Symposium, 2023" widths={[480, 720, 1000]} sizes="(min-width: 1024px) 560px, 92vw" class="aspect-[4/3.3] w-full rounded-t-lg object-cover" />
-        <p class="rounded-b-lg bg-sky p-6 font-display text-2xl text-[#001c39]">Counsellors listen.</p>
+  <!-- For the public -->
+  <section class="section bg-sand">
+    <div class="wrap grid gap-14 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-5">
+        <figure class="relative">
+          <div class="frame aspect-[4/4.6]">
+            <Image
+              src={conversation}
+              alt="Two counsellors in conversation"
+              widths={[420, 640, 900]}
+              sizes="(min-width: 1024px) 460px, 92vw"
+              loading="lazy"
+              class="h-full w-full object-cover object-top"
+            />
+          </div>
+          <div class="absolute bottom-4 left-4 right-4 rounded bg-paper/95 p-4 backdrop-blur">
+            <p class="font-display text-xl leading-tight text-ink">You don’t have to face it alone.</p>
+            <p class="mt-1 text-xs text-muted">Finding the right support is a first step.</p>
+          </div>
+        </figure>
       </div>
-      <div class="space-y-8 lg:col-span-6">
-        <Eyebrow light>Why membership matters</Eyebrow>
-        <h2 class="text-4xl !text-white sm:text-5xl">You don’t have to practise alone.</h2>
-        <p class="text-lg leading-relaxed text-white/85">Membership places you in a committed professional community, with a code of ethics, recognised standards, continued learning and a collective voice.</p>
-        <ul class="space-y-4 border-t border-white/15 pt-6">
-          {['A single, unified voice for the counselling industry', 'The Counsellors’ Code of Ethics and a national complaints tribunal', 'A national register of practising counsellors'].map((t) => (
-            <li class="flex items-center gap-3"><svg class="h-5 w-5 shrink-0 text-sky" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="text-white/90">{t}</span></li>
+
+      <div class="lg:col-span-7">
+        <Eyebrow index="03">For the public</Eyebrow>
+        <h2 class="mt-5">Looking for someone to <span class="accent-italic">talk to?</span></h2>
+        <p class="lede mt-6">
+          Finding a counsellor can feel daunting. We can help you understand your options, check
+          credentials and take the first step with confidence.
+        </p>
+
+        <ol class="mt-9 space-y-5">
+          <li class="flex gap-4">
+            <span class="mt-0.5 font-display text-lg leading-none text-ochre-deep">01</span>
+            <div>
+              <h3 class="text-xl">Tell us what you need</h3>
+              <p class="mt-1 text-sm leading-relaxed text-body">Share your location and the kind of support you are looking for — in confidence.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="mt-0.5 font-display text-lg leading-none text-ochre-deep">02</span>
+            <div>
+              <h3 class="text-xl">We point you to a member</h3>
+              <p class="mt-1 text-sm leading-relaxed text-body">We help you connect with a UCA member whose experience fits your needs.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="mt-0.5 font-display text-lg leading-none text-ochre-deep">03</span>
+            <div>
+              <h3 class="text-xl">You choose the support that fits</h3>
+              <p class="mt-1 text-sm leading-relaxed text-body">Ask about qualifications, fees and confidentiality before you begin.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="/find-a-counsellor/" class="btn btn-primary">
+            Find a counsellor
+            <Arrow />
+          </a>
+          <a href="/find-a-counsellor/#verify" class="link-arrow">Verify a counsellor</a>
+        </div>
+
+        <p class="mt-6 max-w-lg text-xs leading-relaxed text-muted">
+          In an emergency, call <a class="underline underline-offset-2" href="tel:999">999</a> or go to
+          the nearest hospital. UCA is a professional association, not an emergency service.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Membership -->
+  <section class="ink-section section">
+    <div class="pointer-events-none absolute -right-40 -top-56 h-[36rem] w-[36rem] rounded-full border border-ochre-soft/10" aria-hidden="true"></div>
+    <div class="wrap relative grid gap-14 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-6">
+        <Eyebrow light index="04">Membership</Eyebrow>
+        <h2 class="mt-5">You don’t have to <span class="accent-italic accent-italic--light">practise alone.</span></h2>
+        <p class="lede lede--light mt-6">
+          Membership places you in a committed professional community, with a code of ethics,
+          recognised standards, continued learning and a collective voice.
+        </p>
+        <ul class="mt-7 space-y-3 border-t border-paper/15 pt-6">
+          {[
+            'A single, unified voice for the counselling industry',
+            'The Counsellors’ Code of Ethics and a national complaints tribunal',
+            'A national register of practising counsellors',
+          ].map((item) => (
+            <li class="flex items-start gap-3 text-sm text-paper/85">
+              <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-ochre-soft" />
+              {item}
+            </li>
           ))}
         </ul>
-        <a href="/services/#membership" class="btn btn-sky">Explore membership <Arrow /></a>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href={site.registerUrl} class="btn btn-ochre">
+            Join UCA
+            <Arrow />
+          </a>
+          <a href="/services/#membership" class="link-arrow link-arrow--light">Membership fees</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="grid grid-cols-2 gap-4">
+          <figure class="mt-8">
+            <div class="frame aspect-[3/4]">
+              <Image
+                src={visitors}
+                alt="Counsellors meeting with visitors at a UCA event"
+                widths={[320, 480, 640]}
+                sizes="(min-width: 1024px) 260px, 44vw"
+                loading="lazy"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </figure>
+          <figure>
+            <div class="frame aspect-[3/4]">
+              <Image
+                src={sisters}
+                alt="UCA members at a professional gathering"
+                widths={[320, 480, 640]}
+                sizes="(min-width: 1024px) 260px, 44vw"
+                loading="lazy"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </figure>
+        </div>
+        <p class="mt-4 text-xs text-paper/60">Members at UCA events in Kampala.</p>
       </div>
     </div>
   </section>
 
-  <!-- From the association -->
+  <!-- Events -->
   <section class="section">
     <div class="wrap">
-      <div class="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-        <div class="space-y-6">
-          <Eyebrow>From the association</Eyebrow>
-          <h2 class="max-w-2xl text-4xl sm:text-5xl">Where our members meet, learn and speak up.</h2>
-        </div>
-        <a href={site.newsUrl} class="inline-flex items-center gap-2 font-semibold text-ink hover:text-sky-deep">View all news <Arrow /></a>
+      <SectionHead
+        eyebrow="Events"
+        index="05"
+        intro="The symposium, the national summit, the AGM and the moments in between."
+        linkHref="/events/"
+        linkLabel="See all events"
+      >
+        Where the profession <span class="accent-italic">meets.</span>
+      </SectionHead>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {homeEvents.map((event, i) => <EventCard event={event} index={i} href={`/events/#${event.slug}`} />)}
       </div>
-      <div class="grid gap-6 md:grid-cols-3">
-        {[
-          [moh, 'With partners at the Ministry of Health, Kampala', 'UCA members and partners outside the Ministry of Health, Kampala'],
-          [symposium, '1st UCA Students’ Symposium, April 2023', 'A speaker at the 1st UCA Students’ Symposium, 2023'],
-          [panel, 'A UCA member on a regional conference panel, Kampala', 'A UCA member speaking on a panel at a regional conference in Kampala'],
-        ].map(([img, cap, alt]) => (
-          <figure>
-            <Image src={img} alt={alt} widths={[400, 640]} sizes="(min-width: 768px) 380px, 92vw" class="aspect-[4/3] w-full rounded-lg object-cover object-top" />
-            <figcaption class="mt-3 text-sm text-body">{cap}</figcaption>
-          </figure>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="section bg-cream">
+    <div class="wrap">
+      <SectionHead
+        eyebrow="From the association"
+        index="06"
+        intro="Announcements, milestones and the work behind them."
+        linkHref={site.newsUrl}
+        linkLabel="Read the news"
+      >
+        News and <span class="accent-italic">updates.</span>
+      </SectionHead>
+
+      <div class="mt-12 grid gap-7 md:grid-cols-3">
+        {homeNews.map((item, i) => (
+          <div data-reveal style={`--d:${i * 80}ms`}>
+            <a href={item.href} target="_blank" class="group block">
+              <div class="frame aspect-[4/3]">
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  widths={[400, 640, 900]}
+                  sizes="(min-width: 768px) 33vw, 92vw"
+                  loading="lazy"
+                  class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                />
+              </div>
+              <div class="mt-4 flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-muted">
+                <span>{item.date}</span>
+                <span class="h-1 w-1 rounded-full bg-ochre" aria-hidden="true"></span>
+                <span class="text-ochre-deep">{item.tag}</span>
+              </div>
+              <h3 class="mt-2 text-[1.4rem] leading-[1.1] transition-colors group-hover:text-ochre-deep">
+                {item.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-body">{item.summary}</p>
+              <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ink">
+                Read the update
+                <Icon name="arrow-up-right" class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </a>
+          </div>
         ))}
       </div>
     </div>
