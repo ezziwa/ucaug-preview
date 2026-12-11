@@ -12,20 +12,29 @@ interface Props {
 }
 
 const { title, description, image = '/og.jpg', noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, site.url).href;
+const basePath = import.meta.env.BASE_URL;
+const isPreview = import.meta.env.PUBLIC_PREVIEW === 'true';
+const siteUrl = Astro.site ?? new URL(site.url);
+const siteRoot = new URL(basePath, siteUrl).href;
+const assetUrl = (path: string) => {
+  if (/^(?:[a-z]+:)?\/\//i.test(path) || path.startsWith('data:')) return path;
+  return `${basePath}${path.replace(/^\/+/, '')}`;
+};
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
 const fullTitle = title === 'Home' ? `${site.name} | ${site.tagline}` : `${title} | ${site.short}`;
-const ogImage = new URL(image, site.url).href;
+const ogImage = new URL(assetUrl(image), siteUrl).href;
+const logoUrl = new URL(assetUrl('/logo.png'), siteUrl).href;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Organization',
-      '@id': `${site.url}/#organization`,
+      '@id': `${siteRoot}#organization`,
       name: site.name,
       alternateName: 'UCA',
-      url: site.url,
-      logo: `${site.url}/logo.png`,
+      url: siteRoot,
+      logo: logoUrl,
       email: site.email,
       telephone: '+256751263433',
       foundingDate: '2002-03',
@@ -41,10 +50,10 @@ const jsonLd = {
     },
     {
       '@type': 'WebSite',
-      '@id': `${site.url}/#website`,
-      url: site.url,
+      '@id': `${siteRoot}#website`,
+      url: siteRoot,
       name: site.name,
-      publisher: { '@id': `${site.url}/#organization` },
+      publisher: { '@id': `${siteRoot}#organization` },
       inLanguage: 'en',
     },
   ],
@@ -59,11 +68,11 @@ const jsonLd = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#fbf7f0" />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {(noindex || isPreview) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href={assetUrl('/favicon-32.png')} />
+    <link rel="apple-touch-icon" href={assetUrl('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={assetUrl('/sitemap-index.xml')} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -84,6 +93,11 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="flex min-h-screen flex-col">
+    {isPreview && (
+      <div class="bg-ochre-soft px-4 py-2 text-center text-[0.7rem] font-medium tracking-wide text-ink">
+        Preview build — forms, news and the membership portal are not connected.
+      </div>
+    )}
     <Header />
     <main id="main" class="flex-1"><slot /></main>
     <Footer />

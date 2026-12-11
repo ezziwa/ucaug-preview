@@ -7,6 +7,8 @@ import Icon from '../components/Icon.astro';
 import Arrow from '../components/Arrow.astro';
 import { site } from '../data/site';
 import mapNtinda from '../assets/photos/map-ntinda.jpg';
+
+const isPreview = import.meta.env.PUBLIC_PREVIEW === 'true';
 ---
 <Base
   title="Contact us"
@@ -70,6 +72,12 @@ import mapNtinda from '../assets/photos/map-ntinda.jpg';
             data-error="Your message could not be sent. Please check the form and try again, or email us directly."
           ></p>
 
+          {isPreview && (
+            <p class="form-status form-status--info mt-5">
+              Preview build — form submissions are disabled. The production site sends these through the PHP handler.
+            </p>
+          )}
+
           <form action="/send-message.php" method="post" class="mt-6 space-y-5" data-protected>
             <input type="hidden" name="form" value="contact" />
             <input type="hidden" name="return" value="/contact/" />
@@ -119,7 +127,11 @@ import mapNtinda from '../assets/photos/map-ntinda.jpg';
               <span>I agree that UCA may use my details to respond to this message.</span>
             </label>
 
-            <button type="submit" class="btn btn-primary w-full sm:w-auto">
+            <button
+              type="submit"
+              class="btn btn-primary w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-50"
+              disabled={isPreview}
+            >
               Send message
               <Arrow />
             </button>

@@ -6,6 +6,7 @@ interface Props {
 }
 const { variant } = Astro.props;
 const isFind = variant === 'find';
+const isPreview = import.meta.env.PUBLIC_PREVIEW === 'true';
 const prefix = `request-${variant}`;
 ---
 <form action="/send-message.php" method="post" class="space-y-5" data-protected>
@@ -13,6 +14,12 @@ const prefix = `request-${variant}`;
   <input type="hidden" name="subject" value={isFind ? 'Find a counsellor' : 'Verify a counsellor'} />
   <input type="hidden" name="return" value="/find-a-counsellor/" />
   <input type="hidden" name="_ts" value="" />
+
+  {isPreview && (
+    <p class="form-status form-status--info">
+      Preview build — form submissions are disabled. The production site sends these through the PHP handler.
+    </p>
+  )}
 
   <div class="absolute -left-[9999px]" aria-hidden="true">
     <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
@@ -105,7 +112,11 @@ const prefix = `request-${variant}`;
     sensitive information in this form.
   </p>
 
-  <button type="submit" class="btn btn-primary w-full sm:w-auto">
+  <button
+    type="submit"
+    class="btn btn-primary w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-50"
+    disabled={isPreview}
+  >
     {isFind ? 'Send my request' : 'Request verification'}
     <Arrow />
   </button>

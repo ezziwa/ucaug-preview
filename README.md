@@ -56,6 +56,28 @@ If `mail()` is unavailable on the host, the form will redirect with `?error=2`. 
 
 The PHP handler is designed for PHP 8+ on Apache. It uses the system temp directory for the rate-limit files and fails open if that directory is not writable.
 
+## Preview deployment (GitHub Pages)
+
+The repository includes `.github/workflows/pages.yml`, which publishes a client preview to GitHub Pages on every push to `master` or `main`.
+
+1. Create a **public** repository on GitHub. Private repositories need a paid GitHub plan for Pages.
+2. Push this project to it:
+   ```bash
+   git remote add origin https://github.com/<user>/<repo>.git
+   git push -u origin master
+   ```
+3. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+4. The workflow builds with `BASE_PATH=/<repo>/` and `SITE_URL=https://<user>.github.io`, prefixes the root links, and deploys to:
+   `https://<user>.github.io/<repo>/`
+
+If the repository is named `<user>.github.io`, the workflow detects it and builds at the root instead.
+
+The preview is deliberately **noindex** (`meta robots` and `robots.txt`), the PHP handler and `.htaccess` are removed from the artifact, and the forms show a disabled preview notice. News, membership portal links and old WordPress redirects do not work on Pages — use the Apache/PHP build for those.
+
+For a later custom preview domain such as `preview.ucaug.org`, add a `public/CNAME` file, set `BASE_PATH=/` and `SITE_URL=https://preview.ucaug.org` in the workflow, and point the subdomain's CNAME at `<user>.github.io`.
+
+The workflow relies on `scripts/prefix-links.mjs` because the project uses root-relative links. Production builds with `BASE_PATH=/` are untouched.
+
 ## Deployment
 
 1. Run `npm run build`.
